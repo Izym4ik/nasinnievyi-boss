@@ -1,51 +1,1290 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#29432e"><title>Насіннєвий бос 3.0</title><style>
-*{box-sizing:border-box}body{margin:0;background:#1e3023;color:#30251b;font-family:system-ui,Arial,sans-serif}#app{max-width:760px;margin:auto;background:#eddfb9;min-height:100vh;padding-bottom:15px}header{background:linear-gradient(130deg,#24482d,#5b8147);color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:20px;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:9px}.stat,.card{background:#fff5dc;border:2px solid #c7a66b;border-radius:13px;padding:10px}.stat{text-align:center}.stat b{display:block;font-size:19px}.stat small{font-size:11px}.scene{height:230px;position:relative;overflow:hidden;background:linear-gradient(#8bd0d5 0 55%,#79a65a 55%);border-block:4px solid #9a7549}
-/* Простий мультяшний персонаж, який лускає насіння руками */
-.character{position:absolute;z-index:3!important;left:39%;bottom:32px;width:112px;height:142px;transform:translateX(-50%);pointer-events:none}
-.char-head{position:absolute;left:35px;top:0;width:48px;height:49px;border-radius:48% 48% 45% 45%;background:#efbd87;border:3px solid #704329;box-shadow:inset 0 -5px #d99b69}
-.char-hair{position:absolute;left:33px;top:-4px;width:51px;height:22px;border-radius:50% 50% 25% 25%;background:#69432b;border:2px solid #50321f}
-.char-eye{position:absolute;top:20px;width:5px;height:6px;border-radius:50%;background:#30251b}.char-eye.one{left:47px}.char-eye.two{left:66px}
-.char-smile{position:absolute;left:52px;top:31px;width:15px;height:7px;border-bottom:2px solid #8b4536;border-radius:50%}
-.char-body{position:absolute;left:26px;top:48px;width:67px;height:58px;border:3px solid #704329;border-radius:18px 18px 9px 9px;background:linear-gradient(90deg,#467d55,#2e603d)}
-.char-arm{position:absolute;top:62px;width:42px;height:13px;border:3px solid #704329;border-radius:12px;background:#efbd87;transform-origin:90% 50%}
-.char-arm.left{left:2px;transform:rotate(22deg)}.char-arm.right{right:0;transform:rotate(158deg);transform-origin:10% 50%}
-.char-hand{position:absolute;top:75px;left:49px;width:22px;height:17px;border-radius:50%;background:#efbd87;border:2px solid #704329}
-.char-seed{position:absolute;left:57px;top:78px;font-size:13px;z-index:4}
-.char-leg{position:absolute;top:100px;width:24px;height:35px;border:3px solid #704329;border-radius:8px 8px 12px 12px;background:#395c86}.char-leg.left{left:31px;transform:rotate(8deg)}.char-leg.right{left:65px;transform:rotate(-8deg)}
-.scene.cracking .char-arm.left{animation:crackLeft .32s ease-in-out infinite alternate}
-.scene.cracking .char-arm.right{animation:crackRight .32s ease-in-out infinite alternate}
-.scene.cracking .char-hand{animation:handTap .32s ease-in-out infinite alternate}
-.scene.cracking .char-seed{animation:seedPop .32s ease-in-out infinite alternate}
-@keyframes crackLeft{from{transform:rotate(10deg)}to{transform:rotate(38deg)}}
-@keyframes crackRight{from{transform:rotate(170deg)}to{transform:rotate(140deg)}}
-@keyframes handTap{from{transform:scale(1)}to{transform:scale(.82) translateY(2px)}}
-@keyframes seedPop{from{transform:scale(1) rotate(0)}to{transform:scale(1.35) rotate(25deg)}}
-@media(max-width:390px){.character{left:39%;transform:translateX(-50%) scale(.88);transform-origin:bottom center}.bowl{left:78%;font-size:18px}}
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#29432e"><title>Насіннєвий бос 4.8</title><style>
+*{box-sizing:border-box}body{margin:0;background:#1e3023;color:#30251b;font-family:system-ui,Arial,sans-serif}#app{max-width:760px;margin:auto;background:#eddfb9;min-height:100vh;padding-bottom:15px}header{background:linear-gradient(130deg,#24482d,#5b8147);color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:20px;margin:0}.header-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.sound-btn{background:#ffffff24;border:1.5px solid #ffffff66;color:#fff;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:750;box-shadow:none;white-space:nowrap}.sound-btn.muted{opacity:.72}.stats{position:sticky;top:0;z-index:18;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 8px;background:#eddfb9f5;backdrop-filter:blur(4px);border-bottom:2px solid #c7a66b;box-shadow:0 4px 12px #0000001f}.stat,.card{background:#fff5dc;border:2px solid #c7a66b;border-radius:13px;padding:10px}.stat{text-align:center;padding:8px 6px;border-radius:11px}.stat b{display:block;font-size:18px;line-height:1.15}.stat small{font-size:10.5px}
 
-.sun{position:absolute;right:12%;top:20px;width:48px;height:48px;background:#ffe17a;border-radius:50%}.tree{position:absolute;left:7%;bottom:55px;width:75px;height:130px;background:#397347;border-radius:50% 50% 35% 35%;box-shadow:inset 0 -35px #2d613b}.tree:after{content:'';position:absolute;left:32px;top:85px;width:12px;height:55px;background:#80502e}.flower{position:absolute;right:9%;bottom:55px;font-size:58px}.ground{position:absolute;bottom:0;width:100%;height:65px;background:repeating-linear-gradient(8deg,#829d4e 0 10px,#719047 10px 18px)}.bench{position:absolute;bottom:10px;left:10%;width:80%;height:60px;border:5px solid #704329;border-radius:12px;background:linear-gradient(#c28b55,#88512f);box-shadow:0 -6px #d6a16a}.bowl{position:absolute;bottom:55px;left:78%;transform:translateX(-50%);background:#b77940;border:4px solid #71452b;border-radius:10px 10px 35px 35px;padding:7px 17px;font-size:22px}.label{position:absolute;top:9px;left:9px;background:#fff8d9dd;padding:5px 8px;border-radius:8px;font-size:12px}.content{padding:10px;display:grid;gap:9px}.card h2{font-size:16px;margin:0 0 8px;color:#5c3e24}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bucket{text-align:center;background:#fff9e9;border:1px solid #d9bf8c;border-radius:10px;padding:8px}.bucket b{display:block;font-size:21px}.muted{font-size:12px;color:#715b3c;line-height:1.4}.progress{height:10px;background:#d7c79e;border-radius:10px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;width:0;background:#579250}button{border:0;border-radius:11px;padding:12px 9px;background:#42764a;color:white;font-weight:750;font-size:14px;box-shadow:0 3px #274b2e;touch-action:manipulation}button:disabled{opacity:.4}button.gold{background:#bd812a;box-shadow:0 3px #80531b}button.red{background:#a34d38;box-shadow:0 3px #713323}button.secondary{background:#68775c;box-shadow:0 3px #404a38}.hold{width:100%;padding:18px 8px;background:#315f91;box-shadow:0 4px #1e3d60;user-select:none;-webkit-user-select:none;touch-action:none}.hold.active{background:#b87528}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}.meter{height:12px;flex:1;background:#ddc99e;border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;width:100%;background:#79a653}.tabs{display:flex;gap:6px}.tabs button{flex:1;font-size:12px;padding:9px 4px}.upgrade{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #ddc99e}.upgrade p{font-size:12px;color:#715b3c;margin:3px 0}.upgrade button{font-size:12px;padding:9px}.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#30251b;color:#fff;padding:10px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;max-width:92%;text-align:center}.toast.show{opacity:1}footer{text-align:center;font-size:10px;color:#806d4d;padding:8px}@media(min-width:600px){.scene{height:290px}.content{padding:14px}}
+/* Ілюстрована сцена осіннього парку та лавки (в єдиному HTML-файлі) */
+.scene{height:270px;position:relative;overflow:hidden;background:linear-gradient(180deg,#f5e5bd 0%,#d7e5c6 48%,#c9b78c 48%,#b99e6b 100%);border-block:4px solid #7d5834;transition:background .35s ease,border-color .35s ease}
+.scene.winter{background:linear-gradient(180deg,#cbe1f5 0%,#e5f1fb 48%,#dceaf6 48%,#c6dbee 100%);border-block-color:#4b6884}
+.park-svg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
+.park-svg.winter-svg{display:none}
+.scene.winter .park-svg.autumn-svg{display:none}
+.scene.winter .park-svg.winter-svg{display:block}
+.season-switch{position:absolute;z-index:8;top:9px;left:9px;display:inline-flex;gap:5px}
+.season-btn{background:#fff8d9eb;color:#4a331d;border:1.5px solid #9d794b;border-radius:9px;padding:5px 9px;font-size:11.5px;font-weight:800;box-shadow:0 2px #00000018;line-height:1.1;cursor:pointer}
+.season-btn.active{background:#bd812a;color:#fff;border-color:#6e4715}
+.scene.winter .season-btn{background:#f0f8ffeb;border-color:#5b7d9e;color:#1f384f}
+.scene.winter .season-btn.active{background:#34699a;color:#fff;border-color:#1c3d5c}
+.scene.winter .bench-back-rail.top{box-shadow:inset 0 4px #f5fbff}
+.scene.winter .bench-seat{box-shadow:0 3px 0 #26384944,inset 0 3px #f2f9ff}
+.scene.winter .bench-foot{box-shadow:0 2px 0 #eff7ff}
+.phys-layer{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+.phys-piece{position:absolute;top:0;left:0;will-change:transform}
+.phys-piece.shell{width:8px;height:5px;background:repeating-linear-gradient(90deg,#2d241f 0 2px,#5a504a 2px 3.5px);border:1px solid #181310;border-radius:75% 25% 25% 75% / 50% 35% 35% 50%}
+.phys-piece.leaf{width:11px;height:7px;background:linear-gradient(135deg,#f2b84b,#cf7c2b);border:1px solid #7d4714;border-radius:80% 15% 80% 15%}
+.phys-piece.snow{width:7px;height:7px;background:radial-gradient(circle,#ffffff 35%,#d6ecff 100%);border:1px solid #9ec4e6;border-radius:50%}
 
-/* Character alignment fix 3.2: face and hands aligned, seated naturally */
-.char-head{left:35px;top:0;width:48px;height:49px;z-index:3}
-.char-hair{left:34px;top:-3px;width:50px;height:20px;z-index:4}
-.char-eye.one{left:12px;top:20px}.char-eye.two{left:30px;top:20px}
-.char-smile{left:16px;top:31px;width:15px;height:7px}
-.char-body{left:25px;top:48px;width:67px;height:58px;z-index:1}
-.char-arm{top:63px;width:37px;height:12px;z-index:2}
-.char-arm.left{left:17px;transform:rotate(35deg);transform-origin:90% 50%}
-.char-arm.right{right:17px;transform:rotate(145deg);transform-origin:10% 50%}
-.char-hand{top:72px;left:47px;width:21px;height:18px;z-index:4}
-.char-seed{left:54px;top:73px;z-index:5;font-size:12px}
-.char-leg{top:99px;width:23px;height:38px;z-index:2}
-.char-leg.left{left:31px;transform:rotate(7deg)}.char-leg.right{left:65px;transform:rotate(-7deg)}
-.character{bottom:35px;left:39%;z-index:5!important}
-.scene.cracking .char-arm.left{animation:crackLeft .38s ease-in-out infinite alternate}
-.scene.cracking .char-arm.right{animation:crackRight .38s ease-in-out infinite alternate}
-.scene.cracking .char-hand{animation:handTap .38s ease-in-out infinite alternate}
-.scene.cracking .char-seed{animation:seedPop .38s ease-in-out infinite alternate}
-@media(max-width:390px){.character{left:39%;bottom:33px;transform:translateX(-50%) scale(.88);transform-origin:bottom center}}
+/* Персонаж на лавці: ліва рука спокійно лежить спереду, права підіймає насінину знизу з торбинки прямо до рота */
+.character{position:absolute;z-index:5;left:50%;bottom:24px;width:168px;height:192px;transform:translateX(-50%);pointer-events:none}
+.char-head-wrap{position:absolute;left:56px;top:4px;width:54px;height:54px;transform-origin:50% 90%;z-index:4;transition:transform .28s cubic-bezier(.25,.8,.25,1)}
+.char-head{position:relative;width:54px;height:52px;border-radius:46% 46% 44% 44%;background:radial-gradient(circle at 38% 32%,#f5c99c 0%,#ebb888 58%,#dc9f6d 100%);border:2.5px solid #3c2a1e;box-shadow:inset 0 -5px #cf8f5d}
+.char-head:before,.char-head:after{content:'';position:absolute;top:23px;width:7px;height:11px;border-radius:50%;background:linear-gradient(180deg,#eab584,#cf9260);border:2px solid #3c2a1e;z-index:-1}
+.char-head:before{left:-5px}
+.char-head:after{right:-5px}
+.char-nose{position:absolute;left:24px;top:22px;width:6px;height:8px;border-radius:3px 5px 5px 3px;background:linear-gradient(90deg,#f5c799,#cf8e5c);border-right:1.8px solid #8a5634;border-bottom:1.8px solid #8a5634;z-index:3}
+.char-cheek{position:absolute;top:28px;width:8px;height:4.5px;border-radius:50%;background:#e3866c66;pointer-events:none}
+.char-cheek.one{left:9px}.char-cheek.two{right:9px}
+.char-eye:after{content:'';position:absolute;top:1px;left:1.3px;width:2px;height:2px;border-radius:50%;background:#ffffffcc}
+.char-hair{position:absolute;left:-2.5px;top:-6px;width:59px;height:23px;border-radius:56% 52% 26% 26%;background:repeating-linear-gradient(94deg,#352f2c 0 3px,#4a423d 3px 6px,#2a2522 6px 9px),linear-gradient(90deg,#8b8e93 0 6px,transparent 6px 53px,#8b8e93 53px 100%);border:2px solid #2b2420;box-shadow:inset 0 2px #6b645f88,0 1.5px #3c2a1e33;z-index:2;transition:opacity .25s ease,transform .25s ease}
+.char-hair:before{content:'';position:absolute;left:10px;top:14px;width:14px;height:7px;border-radius:0 0 10px 4px;background:#3a3532;transform:rotate(12deg)}
+.char-hair:after{content:'';position:absolute;right:9px;top:14px;width:13px;height:6px;border-radius:0 0 4px 10px;background:#3a3532;transform:rotate(-10deg)}
+.char-hat{position:absolute;left:-4px;top:-11px;width:62px;height:28px;border-radius:56% 56% 14% 14%;background:linear-gradient(180deg,#3b6f9e 0%,#274d70 72%,#1e3c58 100%);border:2.5px solid #202d38;box-shadow:inset 0 3px #6da3d1;z-index:5;opacity:0;transform:translateY(-6px) scale(.95);pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+.char-hat:before{content:'';position:absolute;left:-2px;right:-2px;bottom:-3px;height:8px;border-radius:8px;background:repeating-linear-gradient(90deg,#4c86ba 0 7px,#34638e 7px 14px);border:2px solid #202d38}
+.char-hat:after{content:'';position:absolute;left:50%;top:-9px;width:13px;height:13px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 35%,#ffffff,#c9dff2);border:2px solid #202d38}
+.char-scarf{position:absolute;left:47px;top:52px;width:72px;height:15px;border-radius:10px;background:linear-gradient(180deg,#b54336 0%,#8d2f24 100%);border:2.2px solid #381e19;box-shadow:inset 0 2px #de776b;z-index:6;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+.char-scarf:after{content:'';position:absolute;right:11px;top:11px;width:12px;height:21px;border-radius:3px 3px 8px 8px;background:linear-gradient(180deg,#a63b2f,#7d271d);border:2px solid #381e19;transform:rotate(-8deg)}
+.scene.winter .char-hair{opacity:0;transform:translateY(-4px)}
+.scene.winter .char-hat{opacity:1;transform:translateY(0) scale(1)}
+.scene.winter .char-scarf{opacity:1;transform:translateY(0)}
+.char-brow{position:absolute;top:16px;width:11px;height:3px;border-radius:3px;background:#3a3532}
+.char-brow.one{left:12px;transform:rotate(-3deg)}.char-brow.two{left:30px;transform:rotate(3deg)}
+.char-eye{position:absolute;top:21px;width:5.5px;height:6.5px;border-radius:50%;background:#2b2119;transform-origin:center;transition:transform .18s ease,height .18s ease,top .18s ease,border-radius .18s ease;animation:idleBlink 4.6s infinite}
+.char-eye.one{left:14px}.char-eye.two{left:32px}
+.char-stubble{position:absolute;left:13px;bottom:3px;width:28px;height:15px;border-radius:0 0 18px 18px;background:radial-gradient(#3c2a1e44 1px,transparent 1px);background-size:4px 4px;pointer-events:none}
+.char-smile{position:absolute;left:18px;top:33px;width:16px;height:7px;border-bottom:2.3px solid #7d4232;border-radius:50%;transition:all .22s ease}
 
-</style></head><body><div id="app"><header><div><h1>🌻 НАСІННЄВИЙ БОС</h1><small>Версія 3.0 · Твоя лавка, твої правила</small></div><button class="secondary" id="reset">Скинути</button></header><div class="stats"><div class="stat"><b id="weight">50.00 кг</b><small>Вага</small></div><div class="stat"><b id="coins">0</b><small>Монети</small></div><div class="stat"><b id="eaten">0</b><small>З'їдено</small></div></div><div id="coinProgressLine" style="text-align:center;padding:0 10px 8px;color:#765c37;font-size:12px;font-weight:700">До наступної монети: <b id="coinProgress">0/5</b> ядер</div><div class="scene"><div class="sun"></div><div class="tree"></div><div class="flower">🌻</div><div class="ground"></div><div class="label">Ти сидиш на своїй лавці</div><div class="character" aria-label="Персонаж лускає насіння"><div class="char-hair"></div><div class="char-head"><i class="char-eye one"></i><i class="char-eye two"></i><i class="char-smile"></i></div><div class="char-body"></div><div class="char-arm left"></div><div class="char-arm right"></div><div class="char-hand"></div><div class="char-seed">🌻</div><div class="char-leg left"></div><div class="char-leg right"></div></div><div class="bowl" id="bowl">🌻🌻</div><div class="bench"></div></div><main class="content"><section class="card"><h2>🪣 Відра</h2><div class="two"><div class="bucket"><b id="kernels">0/50</b><small>Очищені ядра</small></div><div class="bucket"><b id="shells">0/100</b><small>Лушпиння</small></div></div><p class="muted">Місткість відра ядер — 50 штук. Місткість відра лушпиння — 100 штук.</p></section><section class="card"><h2>🤲 Ручне лущення</h2><button class="hold" id="hold">ЗАТИСНИ, ЩОБ РОЗКОЛОТИ НАСІНИНУ</button><div class="progress"><i id="progress"></i></div><div class="muted" id="hint">Утримуй палець приблизно 2 секунди. Якщо відпустити раніше — спроба скасується.</div></section><section class="card"><h2>🍽️ Дії</h2><div class="actions"><button class="gold" id="eat">З'їсти ядро (+0,01 кг)</button><button class="red" id="throw">Викинути повне відро (−0,10 кг)</button></div><p class="muted" id="bucketHint">Лушпиння можна викинути лише з повного відра.</p></section><section class="card"><h2>🪵 Стан лавки</h2><div class="row"><span id="benchText">Міцність: 100%</span><div class="meter"><i id="benchBar"></i></div></div><div class="row"><span class="muted">Ремонт: 8 монет, 3 дошки, 2 цвяхи</span><button class="gold" id="repair">Ремонт</button></div></section><section class="card"><h2>⬆ Покращення та господарство</h2><div class="tabs"><button class="secondary" data-tab="up">Інструменти</button><button class="secondary" data-tab="yard">Двір</button></div><div id="upgrades"></div></section><section class="card"><h2>📦 Матеріали</h2><div class="row"><span>Дошки: <b id="boards">0</b></span><span>Цвяхи: <b id="nails">0</b></span><span>Насіння: <b id="seeds">0</b></span></div><button class="secondary" id="collect" style="width:100%;margin-top:8px">Зібрати ресурси</button></section></main><footer>Прогрес автоматично зберігається в цьому браузері</footer></div><div class="toast" id="toast"></div>
+.character.eating .char-eye,
+.character.squint-pose .char-eye{height:2.5px;top:23px;border-radius:2px;animation:none;transform:scaleX(1.25)}
+
+/* Комір сорочки та оливковий в'язаний светр (ширина тулуба зменшена на ~5%) */
+.char-shirt{position:absolute;left:65px;top:52px;width:36px;height:18px;background:#9ec4e2;border:2px solid #3c2a1e;border-radius:4px 4px 10px 10px;z-index:2}
+.char-torso{position:absolute;left:44px;top:56px;width:78px;height:66px;border:2.5px solid #3c2a1e;border-radius:20px 20px 12px 12px;background:repeating-linear-gradient(90deg,#7a863a 0 6px,#69742f 6px 12px);z-index:3;transform-origin:50% 100%;animation:idleBreathe 3.2s ease-in-out infinite}
+
+/* Джинси та коричневі черевики (ширина зменшена на ~5% зі збереженням симетрії) */
+.char-leg{position:absolute;top:114px;width:27.5px;height:52px;border:2.5px solid #3c2a1e;border-radius:7px 7px 9px 9px;background:linear-gradient(180deg,#5b7ea6,#46668a);z-index:2}
+.char-leg.left{left:51px}.char-leg.right{left:88px}
+.char-boot{position:absolute;top:160px;width:33px;height:16px;background:#8c5430;border:2.5px solid #3c2a1e;border-radius:6px 12px 6px 5px;z-index:3}
+.char-boot.left{left:48px}.char-boot.right{left:87px}
+
+/* Паперовий пакет «НАСІННЯ» на колінах */
+.seed-bag{position:absolute;left:64px;top:92px;width:44px;height:42px;background:linear-gradient(180deg,#d8b382,#be935e);border:2.5px solid #3c2a1e;border-radius:4px 4px 8px 8px;z-index:6;display:flex;align-items:center;justify-content:center;font-size:6.5px;font-weight:900;letter-spacing:.3px;color:#2c1e14;box-shadow:inset 0 6px #5d4328;transform-origin:50% 85%;transition:transform .24s ease}
+.seed-bag:before{content:'';position:absolute;top:-4px;left:2px;right:2px;height:5px;background:#a87d49;border:2px solid #3c2a1e;border-radius:2px}
+
+/* Ліва рука (з годинником): плавно спадає до краю лавочки спереду */
+.arm-left-upper{position:absolute;left:18px;top:65px;width:31px;height:14px;background:#727d34;border:2.5px solid #3c2a1e;border-radius:11px;box-shadow:inset 0 2px #93a148;transform-origin:85% 50%;transform:rotate(-24deg);z-index:7}
+.arm-left-upper:after{content:'';position:absolute;right:-3px;top:0;width:9px;height:9px;border-radius:50%;background:#69742f;border:2px solid #3c2a1e}
+.arm-left-forearm{position:absolute;left:2px;top:1px;width:33px;height:12px;background:#ebb888;border:2.5px solid #3c2a1e;border-radius:10px;box-shadow:inset 0 -2px #d49664;transform-origin:14% 50%;transform:rotate(12deg)}
+.arm-left-forearm:after{content:'';position:absolute;left:18px;top:-2px;width:6px;height:15px;background:#fff;border:1.8px solid #3c2a1e;border-radius:2px}
+.hand-left{position:absolute;left:25px;top:0;width:17px;height:11.5px;border-radius:46% 52% 45% 42%;background:#ebb888;border:2px solid #3c2a1e;box-shadow:inset -2px -2px #d49664;transform:rotate(6deg)}
+.hand-left:after{content:'';position:absolute;right:1px;bottom:1px;width:7px;height:3px;border-radius:3px;background:#d49664}
+
+/* Права рука: плавні суглоби плеча/ліктя та пальці кисті для руху від торбинки до рота */
+.arm-right-upper{position:absolute;left:110px;top:64px;width:31px;height:14px;background:#727d34;border:2.5px solid #3c2a1e;border-radius:11px;box-shadow:inset 0 2px #93a148;transform-origin:15% 50%;transform:rotate(84deg);z-index:8;transition:transform .34s cubic-bezier(.22,1,.36,1)}
+.arm-right-upper:before{content:'';position:absolute;left:-3px;top:0;width:9px;height:9px;border-radius:50%;background:#69742f;border:2px solid #3c2a1e}
+.arm-right-forearm{position:absolute;left:21px;top:1px;width:35px;height:12px;background:#ebb888;border:2.5px solid #3c2a1e;border-radius:10px;box-shadow:inset 0 -2px #d49664;transform-origin:14% 50%;transform:rotate(56deg);transition:transform .34s cubic-bezier(.22,1,.36,1)}
+.arm-right-forearm:before{content:'';position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:#e3ab79;border:1.8px solid #3c2a1e}
+.hand-right{position:absolute;left:27px;top:-2.5px;width:16px;height:13.5px;border-radius:48% 54% 46% 42%;background:#ebb888;border:2px solid #3c2a1e;box-shadow:inset -2px -2px #d49664}
+.hand-right:before{content:'';position:absolute;right:-2px;top:2px;width:6px;height:3.5px;border-radius:3px;background:#ebb888;border:1.6px solid #3c2a1e}
+.hand-right:after{content:'';position:absolute;right:-2px;top:6.5px;width:5.5px;height:3.5px;border-radius:3px;background:#ebb888;border:1.6px solid #3c2a1e}
+
+/* Насінина в правій руці */
+.held-seed{position:absolute;left:29px;top:-9px;width:12px;height:8px;border-radius:80% 25% 25% 80% / 50% 35% 35% 50%;background:repeating-linear-gradient(90deg,#2c2420 0 2.5px,#59514c 2.5px 4px);border:1.5px solid #1a1512;opacity:0;transform:scale(.6);z-index:9;transition:opacity .25s ease,transform .3s ease}
+.held-seed.kernel{width:10px;height:7px;background:linear-gradient(135deg,#fff3c4,#e5b75c);border-color:#8a6220}
+
+.character.reaching .arm-right-upper,
+.character.reaching .arm-right-forearm,
+.character.reaching .held-seed,
+.character.cracking .arm-right-upper,
+.character.cracking .arm-right-forearm,
+.character.cracking .held-seed,
+.character.eating .arm-right-upper,
+.character.eating .arm-right-forearm,
+.character.eating .held-seed{transition:none}
+
+/* 1. Діставання знизу з торбинки і плавний підйом прямо до рота */
+.character.reaching .char-head-wrap{animation:videoHeadReach .95s cubic-bezier(.22,1,.36,1) forwards}
+.character.reaching .arm-right-upper{animation:videoRightUpperReach .95s cubic-bezier(.22,1,.36,1) forwards}
+.character.reaching .arm-right-forearm{animation:videoRightForearmReach .95s cubic-bezier(.22,1,.36,1) forwards}
+.character.reaching .held-seed{animation:videoSeedToMouth .95s cubic-bezier(.22,1,.36,1) forwards}
+.character.reaching .seed-bag{animation:bagDip .95s ease forwards}
+
+/* 2. Цикл: від рота вниз у торбинку і знову знизу вгору до рота */
+.character.cracking .char-head-wrap{animation:videoHeadCycle 1.35s ease-in-out infinite}
+.character.cracking .arm-right-upper{animation:videoRightUpperCycle 1.35s cubic-bezier(.35,.05,.25,1) infinite}
+.character.cracking .arm-right-forearm{animation:videoRightForearmCycle 1.35s cubic-bezier(.35,.05,.25,1) infinite}
+.character.cracking .held-seed{animation:videoSeedCycle 1.35s cubic-bezier(.35,.05,.25,1) infinite}
+
+/* 3. Поїдання: підйом знизу до рота й повернення до торбинки */
+.character.eating .char-head-wrap{animation:headChew .68s cubic-bezier(.22,1,.36,1)}
+.character.eating .arm-right-upper{animation:eatUpper .68s cubic-bezier(.22,1,.36,1)}
+.character.eating .arm-right-forearm{animation:eatForearm .68s cubic-bezier(.22,1,.36,1)}
+.character.eating .held-seed{animation:seedIntoMouth .68s cubic-bezier(.22,1,.36,1) forwards}
+
+@keyframes idleBreathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.02)}}
+@keyframes idleBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bagDip{0%,100%{transform:scale(1) rotate(0)}28%{transform:scale(1.06,.96) rotate(2deg)}}
+
+/* Фаза 1: лікоть залишається спереду тулуба, кисть і насінина зупиняються чітко навпроти рота */
+@keyframes videoHeadReach{
+  0%{transform:rotate(4deg) translateY(1px)}
+  50%{transform:rotate(1deg) translateY(0)}
+  82%,100%{transform:rotate(-2deg) translateY(-1px)}
+}
+@keyframes videoRightUpperReach{
+  0%{transform:rotate(84deg)}
+  48%{transform:rotate(130deg)}
+  84%,100%{transform:rotate(162deg)}
+}
+@keyframes videoRightForearmReach{
+  0%{transform:rotate(56deg)}
+  48%{transform:rotate(80deg)}
+  84%,100%{transform:rotate(86deg)}
+}
+@keyframes videoSeedToMouth{
+  0%,22%{opacity:0;transform:scale(.55) translate(0,0)}
+  34%{opacity:1;transform:scale(1) translate(1px,3px)}
+  62%{opacity:1;transform:scale(1.04) translate(1px,6px)}
+  84%,100%{opacity:1;transform:scale(1.08) translate(2px,10px)}
+}
+
+/* Фаза 2: у верхній точці насінина навпроти рота, далі рука опускається в торбинку й підіймає нову */
+@keyframes videoHeadCycle{
+  0%,100%{transform:rotate(-2deg) translateY(-1px)}
+  44%{transform:rotate(3deg) translateY(1px)}
+  84%{transform:rotate(-2deg) translateY(-1px)}
+}
+@keyframes videoRightUpperCycle{
+  0%,100%{transform:rotate(162deg)}
+  44%{transform:rotate(84deg)}
+  84%{transform:rotate(162deg)}
+}
+@keyframes videoRightForearmCycle{
+  0%,100%{transform:rotate(86deg)}
+  44%{transform:rotate(56deg)}
+  84%{transform:rotate(86deg)}
+}
+@keyframes videoSeedCycle{
+  0%,16%{opacity:1;transform:scale(1.08) translate(2px,10px)}
+  36%{opacity:1;transform:scale(.95) translate(1px,4px)}
+  52%{opacity:0;transform:scale(.5) translate(0,0)}
+  70%{opacity:1;transform:scale(1.04) translate(1px,6px)}
+  84%,100%{opacity:1;transform:scale(1.08) translate(2px,10px)}
+}
+
+/* Поїдання: рука підіймає ядро знизу точно до рівня губ */
+@keyframes eatUpper{
+  0%{transform:rotate(84deg)}
+  46%{transform:rotate(162deg)}
+  74%{transform:rotate(130deg)}
+  100%{transform:rotate(84deg)}
+}
+@keyframes eatForearm{
+  0%{transform:rotate(56deg)}
+  46%{transform:rotate(86deg)}
+  74%{transform:rotate(80deg)}
+  100%{transform:rotate(56deg)}
+}
+@keyframes headChew{
+  0%{transform:rotate(3deg) translateY(1px)}
+  46%{transform:rotate(-3deg) translateY(-1px)}
+  76%{transform:rotate(2deg) translateY(1px)}
+  100%{transform:rotate(0deg) translateY(0)}
+}
+@keyframes seedIntoMouth{
+  0%{opacity:1;transform:scale(1) translate(0,0)}
+  46%{opacity:1;transform:scale(1.05) translate(2px,10px)}
+  64%,100%{opacity:0;transform:scale(0) translate(2px,11px)}
+}
+
+@media(max-width:420px){.character{transform:translateX(-50%) scale(.9);transform-origin:bottom center}}
+
+/* Оновлена декларація лавки: фігурна спинка з рейками й балясинами + витончені фігурні ніжки з волютами */
+.bench{position:absolute;z-index:4;bottom:24px;left:50%;transform:translateX(-50%);width:256px;height:114px;pointer-events:none;transition:transform .25s ease,filter .25s ease}
+.bench.worn{transform:translateX(-50%) rotate(-1.3deg);filter:sepia(.22) contrast(.96)}
+.bench-backrest{position:absolute;left:14px;top:4px;width:228px;height:54px;pointer-events:none}
+.bench-back-rail{position:absolute;left:0;width:228px;border:2.5px solid #3c2a1e;box-shadow:inset 0 2px #e3b07c}
+.bench-back-rail.top{top:0;height:13px;border-radius:18px 18px 7px 7px;background:linear-gradient(180deg,#cb8e55 0%,#a36634 60%,#834e24 100%)}
+.bench-back-rail.mid{top:19px;height:11px;border-radius:7px;background:linear-gradient(180deg,#be824a 0%,#965c2e 60%,#794720 100%)}
+.bench-back-rail.low{top:36px;height:11px;border-radius:6px 6px 10px 10px;background:linear-gradient(180deg,#b47741 0%,#8c5429 60%,#70401c 100%)}
+.bench-back-slat{position:absolute;top:9px;width:10px;height:32px;background:linear-gradient(90deg,#7a4a24 0%,#a86b3a 48%,#633a1a 100%);border:2px solid #3c2a1e;border-radius:7px 7px 5px 5px;box-shadow:inset 0 0 0 1px #d7a16d55}
+.bench-back-slat.s1{left:32px}.bench-back-slat.s2{left:74px}.bench-back-slat.s3{left:109px}.bench-back-slat.s4{left:144px}.bench-back-slat.s5{left:186px}
+.bench-seat{position:absolute;left:4px;top:56px;width:248px;height:16px;border:2.5px solid #3c2a1e;border-radius:9px 9px 6px 6px;background:repeating-linear-gradient(180deg,#c4884f 0 6px,#975d2f 6px 8px);box-shadow:0 3px 0 #3c2a1e44,inset 0 2px #e5b280}
+.bench-arm{position:absolute;top:36px;width:20px;height:24px;border:2.5px solid #3c2a1e;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#b37741,#7c4b22);box-shadow:inset 0 2px #dfb080}
+.bench-arm.left{left:4px;transform:rotate(-5deg)}.bench-arm.right{right:4px;transform:rotate(5deg)}
+.bench-legs{position:absolute;left:16px;top:70px;width:224px;height:44px;pointer-events:none}
+.bench-leg{position:absolute;top:0;width:20px;height:39px;background:linear-gradient(90deg,#2e3932 0%,#526358 46%,#252e29 100%);border:2.5px solid #212924;border-radius:8px 8px 11px 11px}
+.bench-leg.left{left:2px;transform:skewX(-9deg)}.bench-leg.right{right:2px;transform:skewX(9deg)}
+.bench-leg:after{content:'';position:absolute;left:4px;right:4px;top:8px;height:14px;border:1.5px solid #758a7c88;border-radius:6px}
+.bench-foot{position:absolute;bottom:0;width:32px;height:6px;background:linear-gradient(180deg,#445349,#242d28);border:2px solid #1c231f;border-radius:999px}
+.bench-foot.left{left:-4px;transform:rotate(-2deg)}.bench-foot.right{right:-4px;transform:rotate(2deg)}
+.bench-brace{position:absolute;left:18px;top:17px;width:188px;height:7px;background:linear-gradient(180deg,#526358,#2b352f);border:2px solid #212924;border-radius:999px}
+.bench.worn .bench-back-rail.low{transform:rotate(-1.8deg);transform-origin:left center}
+.bench.worn .bench-leg.right{transform:skewX(11deg) translateY(1px)}
+.shell-litter{position:absolute;z-index:4;left:26%;bottom:14px;width:48%;height:16px;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.shell-litter span{position:absolute;bottom:0;width:7px;height:5px;background:#3b322c;border-radius:70% 25% 25% 70%;border:1px solid #201a16}
+.shell-litter span:nth-child(1){left:6%;transform:rotate(18deg)}
+.shell-litter span:nth-child(2){left:20%;transform:rotate(-24deg)}
+.shell-litter span:nth-child(3){left:36%;transform:rotate(12deg)}
+.shell-litter span:nth-child(4){left:53%;transform:rotate(-15deg)}
+.shell-litter span:nth-child(5){left:70%;transform:rotate(26deg)}
+.shell-litter span:nth-child(6){left:84%;transform:rotate(-10deg)}
+/* Голуб на сцені (з'являється після покупки за 200 монет): компактніша шия та трохи більший масштаб */
+.pigeon{position:absolute;z-index:6;left:calc(50% + 76px);bottom:20px;width:54px;height:38px;pointer-events:none;display:none;transform:scale(1.12);transform-origin:42% 88%;animation:pigeonIdle 3.4s ease-in-out infinite}
+.pigeon.visible{display:block}
+.pigeon-upper{position:absolute;inset:0;transform-origin:22px 24px}
+.pigeon-body{position:absolute;left:13px;top:13px;width:26px;height:15px;border-radius:58% 42% 48% 52% / 62% 46% 54% 38%;background:linear-gradient(175deg,#a5b1bd 0%,#83909d 58%,#667380 100%);border:1.8px solid #2a3037;box-shadow:inset 0 2px #c8d2dc,inset 0 -2px #525d68;transform:rotate(-11deg)}
+.pigeon-breast{position:absolute;left:11px;top:12px;width:14px;height:14px;border-radius:65% 35% 45% 55%;background:radial-gradient(circle at 38% 35%,#b4bfc9,#7e8b98 75%);border-left:1.8px solid #2a3037;border-bottom:1.8px solid #2a3037;transform:rotate(-8deg)}
+.pigeon-wing{position:absolute;left:18px;top:14px;width:21px;height:9.5px;border-radius:42% 58% 68% 32% / 48% 42% 58% 52%;background:linear-gradient(170deg,#929fa9 0%,#6d7a87 72%,#4b5561 100%);border:1.6px solid #2a3037;transform:rotate(-13deg)}
+.pigeon-wing:before{content:'';position:absolute;right:4px;top:2.5px;width:9px;height:1.6px;background:#2a3037;border-radius:2px;transform:rotate(-4deg)}
+.pigeon-wing:after{content:'';position:absolute;right:3px;top:5px;width:8px;height:1.6px;background:#2a3037;border-radius:2px;transform:rotate(-4deg)}
+.pigeon-tail{position:absolute;left:35px;top:19px;width:16px;height:6px;background:linear-gradient(90deg,#5f6c79 0%,#46505b 75%,#2b3138 100%);border:1.6px solid #2a3037;border-radius:2px 9px 7px 2px;transform:rotate(14deg)}
+.pigeon-neck{position:absolute;left:10.5px;top:9px;width:8.6px;height:8.2px;border-radius:46% 54% 40% 42%;background:linear-gradient(175deg,#7d8b98 0%,#5f8e7d 48%,#866b93 85%,#7c8997 100%);border-left:1.8px solid #2a3037;border-right:1.6px solid #2a3037;transform:rotate(-13deg);transform-origin:50% 90%}
+.pigeon-head{position:absolute;left:8.2px;top:5.2px;width:8.8px;height:7.8px;border-radius:54% 48% 46% 52%;background:linear-gradient(180deg,#8d9ba8,#758390);border:1.7px solid #2a3037}
+.pigeon-eye{position:absolute;left:2.3px;top:2px;width:2.2px;height:2.2px;border-radius:50%;background:#f29d22;box-shadow:0 0 0 .9px #1d2227}
+.pigeon-eye:after{content:'';position:absolute;inset:.55px;border-radius:50%;background:#181c20}
+.pigeon-beak{position:absolute;left:-4px;top:3.1px;width:5px;height:2.6px;background:linear-gradient(180deg,#6c737a,#3f454b);border:1.2px solid #23282e;border-radius:6px 1px 1px 5px;transform:rotate(-5deg)}
+.pigeon-beak:after{content:'';position:absolute;right:0;top:-.6px;width:1.9px;height:1.9px;border-radius:50%;background:#e6edf2}
+.pigeon-leg{position:absolute;bottom:1px;width:1.8px;height:9.5px;background:#c45a4e}
+.pigeon-leg.one{left:22px;transform:rotate(6deg)}.pigeon-leg.two{left:26.5px;transform:rotate(-4deg)}
+.pigeon-leg:after{content:'';position:absolute;left:-3.5px;bottom:-.5px;width:7.5px;height:1.8px;background:#c45a4e;border-radius:2px}
+.pigeon.pecking .pigeon-upper{animation:pigeonPeck .55s cubic-bezier(.25,.9,.3,1)}
+
+/* Автоматична машина для лущення на сцені (з'являється після покупки за 100 монет) */
+.crack-machine{position:absolute;z-index:6;left:calc(50% - 148px);bottom:22px;width:62px;height:52px;pointer-events:none;display:none;transform-origin:50% 90%}
+.crack-machine.visible{display:block;animation:machineHum 2.4s ease-in-out infinite}
+.machine-hopper{position:absolute;left:10px;top:4px;width:28px;height:14px;background:linear-gradient(180deg,#d8b382,#a97d49);border:2px solid #2b231d;border-radius:3px 3px 6px 6px;clip-path:polygon(0 0,100% 0,78% 100%,22% 100%)}
+.machine-body{position:absolute;left:7px;top:16px;width:36px;height:26px;background:linear-gradient(180deg,#7c8a96 0%,#54616c 70%,#3d4750 100%);border:2.2px solid #242b31;border-radius:6px;box-shadow:inset 0 2px #a6b4c0}
+.machine-gear{position:absolute;left:17px;top:21px;width:16px;height:16px;border-radius:50%;border:2.5px dashed #f2b84b;background:#2f3840;box-sizing:border-box}
+.crack-machine.visible .machine-gear{animation:machineSpin 2.2s linear infinite}
+.machine-chute{position:absolute;right:4px;top:24px;width:16px;height:10px;background:linear-gradient(180deg,#9aa7b2,#63707b);border:2px solid #242b31;border-radius:2px 7px 7px 2px;transform:rotate(12deg)}
+.machine-leg{position:absolute;bottom:0;width:5px;height:11px;background:#353e46;border:1.8px solid #1e2429;border-radius:0 0 3px 3px}
+.machine-leg.l1{left:11px}.machine-leg.l2{left:34px}
+.crack-machine.working .machine-body{box-shadow:0 0 0 3px #f2b84b66,inset 0 2px #ffe08a}
+.crack-machine.working .machine-gear{animation-duration:.45s}
+@keyframes machineHum{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+@keyframes machineSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(max-width:420px){.crack-machine{left:calc(50% - 122px);transform:scale(.88);transform-origin:bottom center}@keyframes machineHum{0%,100%{transform:scale(.88) translateY(0)}50%{transform:scale(.88) translateY(-1px)}}}
+
+/* Індикатор автоматичної машинки на екрані */
+.machine-status{margin-top:8px;padding:8px 10px;background:#fff8e8;border:1px solid #d8bd8a;border-radius:10px;font-size:12px}
+.machine-status-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.machine-status-top b{color:#4a321c}
+.machine-status-top span{font-size:11px;font-weight:700;color:#68775c}
+.machine-bar{height:8px;background:#e3d2ab;border-radius:8px;overflow:hidden}
+.machine-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4c86b8,#315f91);transition:width .15s linear}
+.machine-status-sub{margin-top:4px;font-size:11px;color:#715b3c}
+.quests-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.quests-head h2{margin:0}
+.quests-timer{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;background:#fff8e8;border:1px solid #d8bd8a;border-radius:9px;font-size:11px;color:#5c4327}
+.quests-timer b{color:#3c6a3b;font-variant-numeric:tabular-nums}
+
+@keyframes pigeonIdle{0%,100%{transform:scale(1.12) translateY(0)}50%{transform:scale(1.12) translateY(-1px)}}
+@keyframes pigeonPeck{
+  0%{transform:rotate(0deg) translate(0,0)}
+  34%{transform:rotate(-38deg) translate(-3px,4px)}
+  58%{transform:rotate(-28deg) translate(-2px,3px)}
+  100%{transform:rotate(0deg) translate(0,0)}
+}
+@media(max-width:420px){.pigeon{left:calc(50% + 58px);transform:scale(1.04);transform-origin:bottom center}@keyframes pigeonIdle{0%,100%{transform:scale(1.04) translateY(0)}50%{transform:scale(1.04) translateY(-1px)}}}
+
+
+
+.content{padding:10px;display:grid;gap:9px}.card h2{font-size:16px;margin:0 0 8px;color:#5c3e24}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bucket{text-align:center;background:#fff9e9;border:1px solid #d9bf8c;border-radius:10px;padding:8px}.bucket b{display:block;font-size:21px}.muted{font-size:12px;color:#715b3c;line-height:1.4}.progress{height:10px;background:#d7c79e;border-radius:10px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;width:0;background:#579250}button{border:0;border-radius:11px;padding:12px 9px;background:#42764a;color:white;font-weight:750;font-size:14px;box-shadow:0 3px #274b2e;touch-action:manipulation}button:disabled{opacity:.4}button.gold{background:#bd812a;box-shadow:0 3px #80531b}button.red{background:#a34d38;box-shadow:0 3px #713323}button.secondary{background:#68775c;box-shadow:0 3px #404a38}
+
+.buckets-card{padding:8px 9px}
+.buckets-card h2{font-size:14.5px;margin:0 0 6px}
+.buckets-card .two{gap:7px}
+.buckets-card .bucket{padding:6px 7px;border-radius:9px}
+.buckets-card .bucket b{font-size:18.5px;line-height:1.15}
+.buckets-card .bucket small{font-size:10px}
+.buckets-card .muted{font-size:10.5px;line-height:1.3;margin:6px 0 0}
+
+.action-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:stretch}
+.action-strip button{padding:11px 6px;font-size:13px;line-height:1.15;border-radius:10px;white-space:nowrap}
+.hold{width:100%;background:#315f91;box-shadow:0 3px #1e3d60;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold.active{background:#b87528}
+@media(max-width:380px){.action-strip{gap:5px}.action-strip button{padding:10px 4px;font-size:12px}}
+
+.quest-list{display:grid;gap:6px}
+.quest-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff8e8;border:1px solid #d8bd8a;border-radius:10px;padding:8px 10px;font-size:12px}
+.quest-item b{display:block;color:#4a321c}
+.quest-item small{color:#715b3c}
+.quest-item button{padding:7px 10px;font-size:11.5px;white-space:nowrap}
+
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}.meter{height:12px;flex:1;background:#ddc99e;border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;width:100%;background:#79a653;transition:width .18s linear}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{min-width:0}.reset-area{margin:12px 10px 18px;padding:14px;text-align:center;border:1px dashed #b99561;border-radius:13px;background:#f5e8c9}.reset-area p{margin:0 0 8px;color:#715b3c;font-weight:700}.reset-area button{width:100%;max-width:320px}.reset-area small{display:block;margin-top:8px;color:#8b7655;font-size:11px}.tabs button{flex:1;font-size:12px;padding:9px 4px}.upgrade{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #ddc99e}.upgrade p{font-size:12px;color:#715b3c;margin:3px 0}.upgrade button{font-size:12px;padding:9px}.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#30251b;color:#fff;padding:10px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;max-width:92%;text-align:center;z-index:20}.toast.show{opacity:1}footer{text-align:center;font-size:10px;color:#806d4d;padding:8px}@media(min-width:600px){.scene{height:300px}.content{padding:14px}}
+
+.modal-backdrop{position:fixed;inset:0;background:#1a120b88;display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal-backdrop.open{display:flex}
+.modal-box{background:#fff5dc;border:2px solid #b99158;border-radius:15px;max-width:360px;width:100%;padding:16px;text-align:center;box-shadow:0 10px 28px #0005}
+.modal-box h3{margin:0 0 6px;font-size:17px;color:#5c3e24}
+.modal-box p{margin:0 0 14px;font-size:13px;color:#715b3c;line-height:1.4}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.meme-bubble{position:absolute;z-index:9;left:50%;top:10px;transform:translateX(-50%) translateY(-6px);max-width:min(86%,390px);padding:8px 12px;background:#fff9e8;color:#49331f;border:2px solid #3c2a1e;border-radius:15px;font-size:12.5px;font-weight:800;text-align:center;box-shadow:0 4px 0 #0002;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
+.meme-bubble:after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fff9e8;border-right:2px solid #3c2a1e;border-bottom:2px solid #3c2a1e;transform:translateX(-50%) rotate(45deg)}
+.meme-bubble.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.character.mood-happy .char-smile{height:10px;border-bottom-width:3px;transform:scale(1.25)}
+.character.mood-surprised .char-smile{height:9px;width:8px;left:22px;border:2px solid #7d4232;border-radius:50%}
+.character.mood-think .char-eye{height:3px;top:23px}
+.character.mood-worried .char-smile{border-bottom:0;border-top:2px solid #7d4232;top:36px}
+.diary-list{display:grid;gap:6px;margin-top:10px}.diary-list[hidden]{display:none}.diary-entry{background:#fff8e8;border:1px solid #d8bd8a;border-radius:9px;padding:8px 10px;font-size:12px;color:#57432d}.diary-empty{font-size:12px;color:#806d4d;padding:8px 0}
+.diary-toggle{width:100%;margin-top:8px}
+
+.help-modal-box{max-width:560px;width:100%;max-height:84vh;display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden}
+.help-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 16px;background:linear-gradient(130deg,#24482d,#5b8147);color:#fff;border-bottom:2px solid #b99158}
+.help-head h3{margin:0;font-size:16.5px;color:#fff}
+.help-close{background:#ffffff24;border:1.5px solid #ffffff66;color:#fff;border-radius:9px;padding:5px 10px;font-size:12px;font-weight:800;box-shadow:none;cursor:pointer}
+.help-body{padding:14px 16px;overflow-y:auto;display:grid;gap:10px;font-size:12.5px;line-height:1.48;color:#3b2b1d}
+.help-sec{background:#fff9e9;border:1.5px solid #d9bf8c;border-radius:11px;padding:10px 12px}
+.help-sec h4{margin:0 0 6px;font-size:14px;color:#5c3e24;display:flex;align-items:center;gap:6px}
+.help-sec p{margin:4px 0;color:#4f3b28}
+.help-sec ul{margin:5px 0 2px;padding-left:18px;display:grid;gap:4px}
+.help-sec li{color:#4f3b28}
+.help-sec b{color:#302013}
+.help-table{width:100%;border-collapse:collapse;margin-top:6px;font-size:11.5px}
+.help-table th,.help-table td{border:1px solid #d8bd8a;padding:5px 6px;text-align:left}
+.help-table th{background:#f3e2bc;color:#4a321c}
+.help-foot{padding:10px 16px;background:#f7e8c6;border-top:1.5px solid #d8bd8a;text-align:right}
+.help-foot button{padding:9px 18px;font-size:13px}
+
+.server-panel{display:grid;gap:8px;margin-top:8px}
+.server-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:460px){.server-grid{grid-template-columns:1fr}}
+.server-panel input{width:100%;padding:8px 10px;border:1.5px solid #c7a66b;border-radius:9px;background:#fffdf7;color:#30251b;font-size:12px}
+.server-panel label{display:grid;gap:3px;font-size:11px;font-weight:700;color:#5c3e24}
+.server-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.server-actions button{padding:8px 6px;font-size:12px}
+.server-status{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#4a321c;background:#fff8e8;border:1px solid #d8bd8a;border-radius:9px;padding:6px 9px}
+.server-status[data-status="synced"]{border-color:#579250;color:#24482d}
+.server-status[data-status="syncing"]{border-color:#315f91;color:#1e3d60}
+.server-status[data-status="error"]{border-color:#a34d38;color:#713323}
+.lb-list{display:grid;gap:5px;margin-top:6px}
+.lb-row{display:flex;justify-content:space-between;align-items:center;background:#fff8e8;border:1px solid #d8bd8a;border-radius:9px;padding:6px 10px;font-size:12px}
+.lb-row b{color:#4a321c}
+</style></head><body><div id="app"><header><div><h1>🌻 SEEDS BOSS</h1><small>ВЕРСІЯ 1.0.4</small></div><div class="header-actions"><button type="button" class="sound-btn" id="helpBtn" aria-label="Довідка по грі">📖 Довідка</button><button type="button" class="sound-btn" id="soundToggle" aria-pressed="true">🎵 Звук: увімк.</button></div></header><div class="stats"><div class="stat"><b id="weight">50.00 кг</b><small>Вага</small></div><div class="stat"><b id="coins">0</b><small>Монети</small></div><div class="stat"><b id="crackedTotal">0</b><small>Очищено</small></div></div><div id="coinProgressLine" style="text-align:center;padding:0 10px 8px;color:#765c37;font-size:12px;font-weight:700">До нагороди: <b id="coinProgress">0/5</b> ядер <span id="coinRewardHint">(+1 монета)</span></div>
+
+<div class="scene" id="sceneBox">
+  <svg class="park-svg autumn-svg" viewBox="0 0 760 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="590" cy="48" r="24" fill="#ffe799" opacity=".85"/>
+    <ellipse cx="230" cy="112" rx="145" ry="26" fill="#9bc3cf" stroke="#4f6d73" stroke-width="2"/>
+    <ellipse cx="230" cy="112" rx="125" ry="18" fill="#b7dce6"/>
+    <path d="M165 112 q8-6 16 0 q7 5 14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
+    <ellipse cx="205" cy="108" rx="7" ry="4.5" fill="#7c5b3e"/>
+    <circle cx="211" cy="105" r="3" fill="#2f6b48"/>
+    <ellipse cx="255" cy="115" rx="6.5" ry="4" fill="#8b6848"/>
+    <circle cx="260" cy="112" r="2.8" fill="#2f6b48"/>
+    <rect x="64" y="88" width="12" height="58" fill="#7c5233"/>
+    <circle cx="70" cy="68" r="38" fill="#e59d34"/>
+    <circle cx="52" cy="76" r="24" fill="#cf7f28"/>
+    <rect x="652" y="72" width="7" height="122" fill="#2f4d3a"/>
+    <polygon points="642,72 669,72 663,56 648,56" fill="#3a5e47" stroke="#23382b" stroke-width="2"/>
+    <rect x="649" y="59" width="13" height="11" fill="#fff0b3"/>
+    <polygon points="0,145 760,145 760,270 0,270" fill="#cbb587"/>
+    <polygon points="110,270 310,145 455,145 650,270" fill="#dfc99c"/>
+    <ellipse cx="145" cy="238" rx="6" ry="3.5" fill="#e2962f" transform="rotate(-18 145 238)"/>
+    <ellipse cx="595" cy="232" rx="6.5" ry="3.5" fill="#d46d27" transform="rotate(22 595 232)"/>
+    <ellipse cx="210" cy="254" rx="5.5" ry="3" fill="#eab543" transform="rotate(12 210 254)"/>
+    <ellipse cx="535" cy="248" rx="6" ry="3.5" fill="#e2962f" transform="rotate(-14 535 248)"/>
+  </svg>
+
+  <svg class="park-svg winter-svg" viewBox="0 0 760 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="590" cy="48" r="23" fill="#fff9d6" opacity=".9"/>
+    <path d="M0,145 Q130,132 260,145 T520,144 T760,145 L760,270 L0,270 Z" fill="#e6f1fa"/>
+    <ellipse cx="230" cy="112" rx="145" ry="26" fill="#b7d9ec" stroke="#6c8fa8" stroke-width="2"/>
+    <ellipse cx="230" cy="112" rx="124" ry="18" fill="#d8eefb"/>
+    <path d="M168 110 l28 -4 M242 115 l34 -3" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+    <!-- Засніжена ялинка зліва (зміщена ближче до центру, щоб було видно на екрані телефону) -->
+    <rect x="200" y="106" width="10" height="40" fill="#5b412e"/>
+    <polygon points="205,32 167,84 243,84" fill="#2d5b49" stroke="#1e3f32" stroke-width="2"/>
+    <polygon points="205,32 183,62 227,62" fill="#f4faff"/>
+    <polygon points="205,56 161,112 249,112" fill="#274f3f" stroke="#1e3f32" stroke-width="2"/>
+    <polygon points="205,56 179,86 231,86" fill="#eef7ff"/>
+    <!-- Новорічні іграшки на великій ялинці -->
+    <line x1="191" y1="68" x2="191" y2="73" stroke="#d9b44a" stroke-width="1.2"/>
+    <circle cx="191" cy="76" r="4.4" fill="#e03e31" stroke="#5c1b15" stroke-width="1.2"/>
+    <circle cx="189.6" cy="74.6" r="1.3" fill="#ffc4bd"/>
+    <line x1="219" y1="73" x2="219" y2="78" stroke="#d9b44a" stroke-width="1.2"/>
+    <circle cx="219" cy="81" r="4.4" fill="#f2b824" stroke="#694d09" stroke-width="1.2"/>
+    <circle cx="217.6" cy="79.6" r="1.3" fill="#fff3b0"/>
+    <line x1="204" y1="91" x2="204" y2="97" stroke="#d9b44a" stroke-width="1.2"/>
+    <circle cx="204" cy="100" r="4.7" fill="#367bc2" stroke="#163659" stroke-width="1.2"/>
+    <circle cx="202.5" cy="98.5" r="1.4" fill="#c2e2ff"/>
+    <line x1="181" y1="95" x2="181" y2="100" stroke="#d9b44a" stroke-width="1.2"/>
+    <circle cx="181" cy="103" r="4.1" fill="#f2b824" stroke="#694d09" stroke-width="1.2"/>
+    <line x1="228" y1="95" x2="228" y2="100" stroke="#d9b44a" stroke-width="1.2"/>
+    <circle cx="228" cy="103" r="4.1" fill="#e03e31" stroke="#5c1b15" stroke-width="1.2"/>
+    <!-- Ялинка справа з іграшками -->
+    <polygon points="515,76 490,126 540,126" fill="#376955" stroke="#224537" stroke-width="1.8"/>
+    <polygon points="515,76 501,100 529,100" fill="#f3f9ff"/>
+    <circle cx="508" cy="109" r="3.4" fill="#e03e31" stroke="#5c1b15" stroke-width="1"/>
+    <circle cx="523" cy="113" r="3.4" fill="#f2b824" stroke="#694d09" stroke-width="1"/>
+    <circle cx="515" cy="119" r="3.4" fill="#367bc2" stroke="#163659" stroke-width="1"/>
+    <!-- Сніговик -->
+    <circle cx="152" cy="178" r="16" fill="#f8fcff" stroke="#7d9bb5" stroke-width="2"/>
+    <circle cx="152" cy="154" r="11" fill="#f8fcff" stroke="#7d9bb5" stroke-width="2"/>
+    <polygon points="154,154 166,156 154,158" fill="#e57d25"/>
+    <circle cx="149" cy="151" r="1.5" fill="#24323d"/>
+    <circle cx="155" cy="151" r="1.5" fill="#24323d"/>
+    <rect x="143" y="139" width="18" height="5" rx="2" fill="#b83b3b"/>
+    <!-- Ліхтар зі сніговою шапкою -->
+    <rect x="652" y="72" width="7" height="122" fill="#283d4f"/>
+    <polygon points="642,72 669,72 663,56 648,56" fill="#324c63" stroke="#1d2d3b" stroke-width="2"/>
+    <path d="M645,56 Q655,49 666,56 Z" fill="#f5fbff"/>
+    <rect x="649" y="59" width="13" height="11" fill="#ffe999"/>
+    <!-- Засніжена доріжка та кучугури -->
+    <polygon points="0,145 760,145 760,270 0,270" fill="#dbe9f5"/>
+    <polygon points="110,270 310,145 455,145 650,270" fill="#eff6fc"/>
+    <ellipse cx="115" cy="242" rx="46" ry="12" fill="#f6fbff"/>
+    <ellipse cx="628" cy="238" rx="54" ry="14" fill="#f6fbff"/>
+  </svg>
+
+  <div class="phys-layer" id="physLayer" aria-hidden="true"></div>
+  <div class="shell-litter" id="shellLitter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="crack-machine" id="machineVisual" aria-label="Машина для лущення насіння">
+    <div class="machine-hopper"></div>
+    <div class="machine-body"><div class="machine-gear"></div></div>
+    <div class="machine-chute"></div>
+    <div class="machine-leg l1"></div>
+    <div class="machine-leg l2"></div>
+  </div>
+  <div class="pigeon" id="pigeonVisual" aria-label="Голуб клює лушпиння">
+    <div class="pigeon-leg one"></div>
+    <div class="pigeon-leg two"></div>
+    <div class="pigeon-upper">
+      <div class="pigeon-tail"></div>
+      <div class="pigeon-body"></div>
+      <div class="pigeon-breast"></div>
+      <div class="pigeon-neck"></div>
+      <div class="pigeon-wing"></div>
+      <div class="pigeon-head">
+        <i class="pigeon-eye"></i>
+        <i class="pigeon-beak"></i>
+      </div>
+    </div>
+  </div>
+  <div class="season-switch" role="group" aria-label="Вибір пори року">
+    <button type="button" class="season-btn active" id="btnAutumn" aria-pressed="true">🍂 Осінь</button>
+    <button type="button" class="season-btn" id="btnWinter" aria-pressed="false">❄️ Зима</button>
+  </div>
+  <div class="meme-bubble" id="memeBubble" aria-live="polite"></div>
+
+  <div class="character" id="character" aria-label="Персонаж дістає та чистить насіння">
+    <div class="char-head-wrap">
+      <div class="char-hat" aria-hidden="true"></div>
+      <div class="char-hair"></div>
+      <div class="char-head">
+        <i class="char-brow one"></i>
+        <i class="char-brow two"></i>
+        <i class="char-eye one"></i>
+        <i class="char-eye two"></i>
+        <i class="char-nose"></i>
+        <i class="char-cheek one"></i>
+        <i class="char-cheek two"></i>
+        <i class="char-smile"></i>
+        <i class="char-stubble"></i>
+      </div>
+    </div>
+    <div class="char-shirt"></div>
+    <div class="char-scarf" aria-hidden="true"></div>
+    <div class="char-torso"></div>
+    <div class="char-leg left"></div>
+    <div class="char-leg right"></div>
+    <div class="char-boot left"></div>
+    <div class="char-boot right"></div>
+    <div class="seed-bag">НАСІННЯ</div>
+    <div class="arm-left-upper">
+      <div class="arm-left-forearm">
+        <div class="hand-left"></div>
+      </div>
+    </div>
+    <div class="arm-right-upper">
+      <div class="arm-right-forearm">
+        <div class="hand-right"></div>
+        <div class="held-seed" id="charSeed" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bench" id="benchVisual" aria-hidden="true">
+    <div class="bench-backrest">
+      <div class="bench-back-rail top"></div>
+      <div class="bench-back-rail mid"></div>
+      <div class="bench-back-rail low"></div>
+      <div class="bench-back-slat s1"></div>
+      <div class="bench-back-slat s2"></div>
+      <div class="bench-back-slat s3"></div>
+      <div class="bench-back-slat s4"></div>
+      <div class="bench-back-slat s5"></div>
+    </div>
+    <div class="bench-arm left"></div>
+    <div class="bench-arm right"></div>
+    <div class="bench-seat"></div>
+    <div class="bench-legs">
+      <div class="bench-leg left"></div>
+      <div class="bench-leg right"></div>
+      <div class="bench-brace"></div>
+      <div class="bench-foot left"></div>
+      <div class="bench-foot right"></div>
+    </div>
+  </div>
+</div>
+
+<main class="content"><section class="card buckets-card"><h2>🪣 Відра</h2><div class="two"><div class="bucket"><b id="kernels">0/50</b><small>Очищені ядра</small></div><div class="bucket"><b id="shells">0/100</b><small>Лушпиння</small></div></div><p class="muted">Місткість: ядра — 50 шт., лушпиння — 100 шт.</p></section><section class="card"><h2>🤲 Лущення та дії</h2><div class="action-strip"><button class="red" id="throw">Викинути</button><button class="gold" id="eat">З'їсти</button><button class="hold" id="hold">Чистити</button></div><div class="progress"><i id="progress"></i></div><div class="muted" id="hint">Утримуй «Чистити» ~2,0 с (відпустиш раніше — спроба скасується).</div><p class="muted" id="bucketHint" style="margin:6px 0 0">«З'їсти»: +0,01 кг за ядро · «Викинути»: лише з повного відра 100/100 (−0,10 кг).</p><div class="machine-status" id="machineIndicator">
+  <div class="machine-status-top"><b id="machineTitle">⚙️ Машинка для лущення</b><span id="machineBadge">Не придбано</span></div>
+  <div class="machine-bar"><i id="machineBar"></i></div>
+  <div class="machine-status-sub" id="machineSub">Придбай у вкладці «Інструменти» за 150 монет для автолущення кожні 15 с.</div>
+</div></section><section class="card"><div class="quests-head"><h2>📋 Щоденні завдання</h2><span class="quests-timer">🕒 Оновлення о 04:00 (Київ): <b id="dailyCountdown">--:--:--</b></span></div><div class="quest-list" id="quests"></div></section><section class="card"><h2>🪵 Стан лавки</h2><div class="row"><span id="benchText">Міцність: 100%</span><div class="meter"><i id="benchBar"></i></div></div><div class="row"><span class="muted">Ремонт: 8 монет, 3 дошки, 2 цвяхи</span><button class="gold" id="repair">Ремонт</button></div></section><section class="card"><h2>⬆ Покращення та господарство</h2><div class="tabs"><button class="secondary" data-tab="shop">Магазин</button><button class="secondary" data-tab="up">Інструменти</button><button class="secondary" data-tab="other">Розділ розробки</button></div><div id="upgrades"></div></section><section class="card"><h2>📦 Матеріали</h2><div class="row"><span>Дошки: <b id="boards">0</b></span><span>Цвяхи: <b id="nails">0</b></span></div></section></main><section class="card" id="diaryCard"><h2>📖 Щоденник думок</h2><p class="muted">Кумедні фрази, які персонаж уже видавав у парку.</p><button class="secondary diary-toggle" id="diaryToggle">Показати щоденник</button><div class="diary-list" id="diaryList" hidden></div></section><footer>Прогрес автоматично зберігається в цьому браузері</footer><section class="reset-area"><p>Керування грою</p><button class="red" id="reset">Скинути прогрес гри</button><small>Ця дія видалить збережений прогрес у цьому браузері.</small></section></div>
+
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal-box">
+    <h3 id="resetTitle">Скинути прогрес?</h3>
+    <p>Вага повернеться до 50,00 кг, а всі відра, монети, матеріали та щоденник буде обнулено.</p>
+    <div class="modal-actions">
+      <button class="secondary" id="cancelReset">Залишити</button>
+      <button class="red" id="confirmReset">Так, скинути</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modal-box help-modal-box">
+    <div class="help-head">
+      <h3 id="helpTitle">📖 Детальна довідка по грі</h3>
+      <button type="button" class="help-close" id="closeHelpTop" aria-label="Закрити довідку">✕</button>
+    </div>
+    <div class="help-body">
+      <div class="help-sec">
+        <h4>🌻 1. Суть та мета гри</h4>
+        <p>Ви сидите на лавці в парку, лущите соняшникове насіння, їсте ядра або продаєте їх, стежите за порядком біля лавки, виконуєте щоденні завдання та покращуєте спорядження.</p>
+        <p>Весь прогрес автоматично зберігається у пам’яті.</p>
+      </div>
+
+      <div class="help-sec">
+        <h4>🤲 2. Лущення, відра та основні дії</h4>
+        <ul>
+          <li><b>Утримувати «Чистити»:</b> затисніть кнопку на <b>2,0 с</b> (або швидше після покращення), щоб розколоти 1 насінину. Якщо відпустити раніше — спроба скасується.</li>
+          <li><b>Результат лущення:</b> додає <b>+1 очищене ядро</b> у відро ядер та <b>+1 лушпиння</b> у відро лушпиння, а також трохи зношує лавку.</li>
+          <li><b>Місткість відер:</b> ядра — до <b>50 шт.</b>, лушпиння — до <b>100 шт.</b> Коли будь-яке з відер заповнене або лавка зламана (0%), лущення зупиняється.</li>
+          <li><b>Кнопка «З’їсти»:</b> з’їдає 1 очищене ядро, додає <b>+0,01 кг</b> до ваги та заповнює шкалу нагороди монетами.</li>
+          <li><b>Кнопка «Викинути»:</b> стає активною <b>лише при повному відрі лушпиння (100/100)</b>. Очищує відро та зменшує вагу на <b>−0,10 кг</b> (але не нижче стартових 50,00 кг).</li>
+        </ul>
+      </div>
+
+      <div class="help-sec">
+        <h4>⚖️ 3. Вага персонажа та її вплив</h4>
+        <p>Початкова вага становить <b>50,00 кг</b>. Кожне з’їдене ядро додає <b>+0,01 кг</b>, а викидання повного відра лушпиння знімає <b>−0,10 кг</b>. Чим більша вага, тим сильніше навантаження на лавку, але вища нагорода за поїдання ядер:</p>
+        <table class="help-table">
+          <thead>
+            <tr><th>Вага</th><th>Знос лавки</th><th>Нагорода за поїдання</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>50,00 – 64,99 кг</td><td>Стандартний</td><td>Кожні <b>5</b> ядер → <b>+1 монета</b></td></tr>
+            <tr><td>65,00 – 84,99 кг</td><td><b>+5%</b> до поломки</td><td>Кожні <b>4</b> ядра → <b>+2 монети</b></td></tr>
+            <tr><td>від 85,00 кг і вище</td><td><b>+10%</b> до поломки</td><td>Кожні <b>3</b> ядра → <b>+3 монети</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="help-sec">
+        <h4>🪵 4. Стан лавки та ремонт</h4>
+        <ul>
+          <li><b>Знос лавки:</b> кожна розколота насінина (вручну або машинкою) знімає <b>0,18%</b> міцності лавки (з урахуванням бонусу від ваги).</li>
+          <li><b>Поломка (0%):</b> на зламаній лавці неможливо лущити насіння ні вручну, ні машинкою.</li>
+          <li><b>Ремонт лавки:</b> відновлює міцність до <b>100%</b>. Вартість ремонту: <b>8 монет + 3 дошки + 2 цвяхи</b>.</li>
+        </ul>
+      </div>
+
+      <div class="help-sec">
+        <h4>🏪 5. Магазин, інструменти та розділ розробки</h4>
+        <p><b>Вкладка «Магазин»:</b></p>
+        <ul>
+          <li><b>Дошки (6 шт.)</b> — <b>4 монети</b> (матеріал для ремонту лавки).</li>
+          <li><b>Цвяхи (4 шт.)</b> — <b>3 монети</b> (матеріал для ремонту лавки).</li>
+          <li><b>Продати «Сусіду Петру»</b> — обмін <b>4 очищених ядер</b> на <b>+1 монету</b> (без збільшення ваги).</li>
+          <li><b>Продати «Халва»</b> — обмін <b>15 очищених ядер</b> на <b>+5 монет</b> (найвигідніший продаж ядер).</li>
+        </ul>
+        <p><b>Вкладка «Інструменти»:</b></p>
+        <ul>
+          <li><b>Швидші пальці (13 монет):</b> зменшує час утримання кнопки «Чистити» на <b>0,1 с</b> за рівень (мінімум — <b>0,5 с</b>).</li>
+          <li><b>Міцніша лавка (18 монет):</b> миттєво відновлює <b>+20%</b> міцності лавки.</li>
+          <li><b>М’яка подушка (20 монет, разова):</b> зменшує базовий знос лавки вдвічі (з 0,18% до <b>0,09%</b> за насінину).</li>
+          <li><b>Голуб 🕊️ (200 монет, разова):</b> прилітає до лавки та кожні <b>5 с</b> з’їдає <b>1 лушпиння</b> з відра, якщо воно не порожнє.</li>
+          <li><b>Машина для лущення (150 монет, разова):</b> встановлюється біля лавки й автоматично лущить насіння кожні <b>15 с</b> (+1 ядро та +1 лушпиння), поки є місце у відрах і ціла лавка.</li>
+          <li><b>Модернізація машини (5 рівнів: 110 / 250 / 400 / 600 / 900 монет):</b> покращує швидкість і продуктивність машинки до максимуму — <b>3 насінини кожні 12 с</b>.</li>
+        </ul>
+        <p><b>Вкладка «Розділ розробки»:</b> зарезервована для майбутніх експериментальних функцій.</p>
+      </div>
+
+      <div class="help-sec">
+        <h4>📋 6. Щоденні завдання</h4>
+        <p>Щодня о <b>04:00 за київським часом</b> прогрес завдань оновлюється. За виконання кожного пункту натисніть <b>«Забрати»</b>:</p>
+        <ul>
+          <li><b>Розколоти 100 насінин</b> → <b>+10 монет</b>.</li>
+          <li><b>З’їсти 50 насінин</b> → <b>+10 монет</b>.</li>
+          <li><b>Відремонтувати лавку (1 раз)</b> → <b>+3 монети</b>.</li>
+          <li><b>Набрати 1 кг ваги (+1,00 кг за добу)</b> → <b>+10 монет</b>.</li>
+        </ul>
+      </div>
+
+      <div class="help-sec">
+        <h4>🍂 7. Атмосфера, звук і щоденник</h4>
+        <ul>
+          <li><b>Осінь / Зима:</b> перемикач у лівому верхньому куті сцени змінює пору року, вигляд парку, опади (листя або сніг) та одяг персонажа.</li>
+          <li><b>Звук:</b> кнопка у шапці вмикає або вимикає фонову мелодію та звукові ефекти дій.</li>
+          <li><b>Щоденник думок:</b> зберігає останні кумедні фрази, які персонаж промовляє під час відпочинку в парку.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="help-foot">
+      <button type="button" class="gold" id="closeHelpBottom">Зрозуміло</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast"></div>
 <script>
-(()=>{'use strict';const KEY='seedboss_save';const fresh=()=>({version:3,weight:50,kernels:0,shells:0,eaten:0,coins:0,coinProgress:0,boards:0,nails:0,seeds:0,bench:100,speed:2000,machine:0,toolLevel:0,yardLevel:0,lastCollect:0});let s=fresh();try{let old=JSON.parse(localStorage.getItem(KEY)||'null');if(old){s={...s,...old,version:3};if((old.version||1)<3)s.weight=50;s.weight=Math.max(50,Number(s.weight)||50);s.kernels=Math.max(0,Math.min(50,Math.floor(s.kernels||0)));s.shells=Math.max(0,Math.min(100,Math.floor(s.shells||0)));s.coinProgress=Math.max(0,Math.min(4,Math.floor(Number(s.coinProgress)||0)));}}catch(e){}const $=id=>document.getElementById(id);let timer=null,started=0,raf=null,toastTimer=null,tab='up';function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}function msg(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2200)}function render(){ $('weight').textContent=s.weight.toFixed(2)+' кг';$('coins').textContent=Math.floor(s.coins);$('eaten').textContent=s.eaten;$('coinProgress').textContent=(s.coinProgress||0)+'/5';$('kernels').textContent=s.kernels+'/50';$('shells').textContent=s.shells+'/100';$('boards').textContent=s.boards;$('nails').textContent=s.nails;$('seeds').textContent=s.seeds;$('benchText').textContent='Міцність: '+Math.round(s.bench)+'%';$('benchBar').style.width=s.bench+'%';$('eat').disabled=s.kernels<1;$('throw').disabled=s.shells!==100;$('repair').disabled=s.bench>=100||s.coins<8||s.boards<3||s.nails<2;$('hold').disabled=s.kernels>=50||s.shells>=100||s.bench<=0;$('hint').textContent=s.bench<=0?'Лавка зламана — відремонтуй її.':s.kernels>=50?'Відро ядер повне. З’їж ядро.':s.shells>=100?'Відро лушпиння повне. Викинь його.':'Утримуй '+(s.speed/1000).toFixed(1)+' секунди; відпустиш раніше — спроба скасується.';$('bucketHint').textContent=s.shells===100?'Відро повне! Можна викинути: вага −0,10 кг.':'Викинути лушпиння можна лише з повного відра (100/100).';$('bowl').textContent=s.kernels?'🌻'.repeat(Math.min(4,Math.ceil(s.kernels/13))):'🌻🌻';renderUpgrades();save()}
-const data={up:[{n:'Швидші пальці',d:'Зменшує час лущення на 0,2 секунди.',c:12,f:()=>s.speed=Math.max(700,s.speed-200)},{n:'Міцніша лавка',d:'Відновлює 20% міцності.',c:18,f:()=>s.bench=Math.min(100,s.bench+20)},{n:'Машина для лущення',d:'Окрема машина: раз на 12 секунд додає ядра та лушпиння, не переповнюючи відра.',c:100,once:true,f:()=>s.machine=1},{n:'Модернізація машини',d:'Збільшує кількість за один цикл.',c:55,need:()=>s.machine>0,f:()=>s.machine++}],yard:[{n:'Соняшникова грядка',d:'Під час збору дає насіння та монети.',c:25,f:()=>s.yardLevel++},{n:'Склад дощок',d:'Під час збору дає 3 дошки.',c:35,f:()=>s.yardLevel=Math.max(2,s.yardLevel+1)},{n:'Майстерня цвяхів',d:'Під час збору дає 2 цвяхи.',c:40,f:()=>s.yardLevel=Math.max(3,s.yardLevel+1)}]};function renderUpgrades(){let root=$('upgrades');root.innerHTML='';data[tab].forEach(u=>{let owned=u.once&&s.machine;let row=document.createElement('div');row.className='upgrade';let info=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');b.textContent=u.n;p.textContent=u.d;info.append(b,p);let btn=document.createElement('button');btn.className='gold';btn.textContent=owned?'Куплено':u.c+' монет';btn.disabled=!!owned||s.coins<u.c||(u.need&&!u.need());btn.onclick=()=>{if(btn.disabled)return;s.coins-=u.c;u.f();render();msg('Покращення придбано!')};row.append(info,btn);root.append(row)})}document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderUpgrades()});function stop(){if(timer){clearTimeout(timer);timer=null}if(raf)cancelAnimationFrame(raf);raf=null;$('progress').style.width='0';$('hold').classList.remove('active');document.querySelector('.scene').classList.remove('cracking')}function loop(){if(!timer)return;let p=Math.min(100,(performance.now()-started)/s.speed*100);$('progress').style.width=p+'%';if(p<100)raf=requestAnimationFrame(loop)}function begin(e){e.preventDefault();if($('hold').disabled||timer)return;started=performance.now();$('hold').classList.add('active');document.querySelector('.scene').classList.add('cracking');timer=setTimeout(()=>{timer=null;if(raf)cancelAnimationFrame(raf);raf=null;if(s.kernels<50&&s.shells<100&&s.bench>0){s.kernels++;s.shells++;s.bench=Math.max(0,s.bench-.18);render();msg('Готово! +1 ядро та +1 лушпиння.')}stop()},s.speed);raf=requestAnimationFrame(loop)}$('hold').addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(e=>$('hold').addEventListener(e,()=>{if(timer){stop();msg('Спробу скасовано — потримай довше.')}}));$('eat').onclick=()=>{if(!s.kernels)return;s.kernels--;s.eaten++;s.weight=Math.round((s.weight+.01)*100)/100;s.coinProgress=(s.coinProgress||0)+1;let earned=false;if(s.coinProgress>=5){s.coinProgress-=5;s.coins+=1;earned=true}render();msg(earned?'Смачного! +0,01 кг та +1 монета за 5 з’їдених ядер!':'Смачного! +0,01 кг. До монети: '+s.coinProgress+'/5.')};$('throw').onclick=()=>{if(s.shells!==100){msg('Потрібне повне відро 100/100.');return}s.shells=0;s.weight=Math.max(50,Math.round((s.weight-.10)*100)/100);render();msg('Повне відро викинуто. −0,10 кг.')};$('repair').onclick=()=>{if(s.bench>=100||s.coins<8||s.boards<3||s.nails<2){msg('Не вистачає ресурсів для ремонту.');return}s.coins-=8;s.boards-=3;s.nails-=2;s.bench=100;render();msg('Лавку відремонтовано!')};$('collect').onclick=()=>{if(!s.yardLevel){msg('Спочатку придбай покращення двору.');return}let now=Date.now();if(now-s.lastCollect<12000){msg('Ресурси ще ростуть.');return}s.lastCollect=now;s.coins+=5+s.yardLevel*2;s.seeds+=5;if(s.yardLevel>=2)s.boards+=3;if(s.yardLevel>=3)s.nails+=2;render();msg('Ресурси зібрано!')};$('reset').onclick=()=>{if(confirm('Скинути прогрес і почати з 50,00 кг?')){s=fresh();render();msg('Нову гру розпочато.')}};setInterval(()=>{if(s.machine&&s.kernels<50&&s.shells<100&&s.bench>0){let n=Math.min(s.machine,50-s.kernels,100-s.shells);s.kernels+=n;s.shells+=n;s.bench=Math.max(0,s.bench-.18*n);render()}},12000);render();})();
+(()=>{'use strict';const KEY='seedboss_save';const fresh=()=>({version:4.8,weight:50,kernels:0,shells:0,eaten:0,crackedSession:0,totalCracked:0,coins:0,coinProgress:0,boards:0,nails:0,seeds:0,bench:100,cushion:0,speed:2000,machine:0,pigeon:0,toolLevel:0,yardLevel:0,lastCollect:0,soundOn:true,theme:'autumn',dailyRepairs:0,dailyWeightGain:0,questCycleKey:'',questsDone:[],diary:[]});let s=fresh();try{let old=JSON.parse(localStorage.getItem(KEY)||'null');if(old){s={...fresh(),...old,version:4.8};if((old.version||1)<3)s.weight=50;s.weight=Math.max(50,Number(s.weight)||50);s.kernels=Math.max(0,Math.min(50,Math.floor(s.kernels||0)));s.shells=Math.max(0,Math.min(100,Math.floor(s.shells||0)));s.dailyWeightGain=Math.max(0,Number(s.dailyWeightGain)||0);s.coinProgress=Math.max(0,Math.floor(Number(s.coinProgress)||0));s.totalCracked=Math.max(0,Math.floor(Number(old.totalCracked!=null?old.totalCracked:(old.crackedSession||0))||0));s.machine=Math.max(0,Math.min(6,Math.floor(Number(old.machine)||0)));s.pigeon=old.pigeon?1:0;s.soundOn=typeof old.soundOn==='boolean'?old.soundOn:true;s.theme=old.theme==='winter'?'winter':'autumn';s.questsDone=Array.isArray(s.questsDone)?s.questsDone:[];s.diary=Array.isArray(s.diary)?s.diary.filter(x=>typeof x==='string').slice(-12):[];}}catch(e){}const $=id=>document.getElementById(id);let timer=null,started=0,raf=null,toastTimer=null,tab='shop';function _localSave(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function save(){_localSave();if(typeof serverSync!=='undefined'&&serverSync.markDirty)serverSync.markDirty();}
+const SERVER_CFG_KEY='seedboss_server_cfg';
+const serverSync=(()=>{
+  const defaultCfg={url:'',playerId:'',nickname:'',token:'',rev:0,dirty:false,lastSyncAt:0,status:'offline'};
+  let cfg={...defaultCfg},pushTimer=null,inFlight=false,statusEl=null;
+  try{
+    const saved=JSON.parse(localStorage.getItem(SERVER_CFG_KEY)||'null');
+    if(saved&&typeof saved==='object')cfg={...defaultCfg,...saved};
+  }catch(_){}
+  function saveCfg(){try{localStorage.setItem(SERVER_CFG_KEY,JSON.stringify(cfg))}catch(_){}}
+  function baseUrl(){return (cfg.url||'').trim().replace(/\/+$/,'')}
+  function headers(){
+    const h={'Content-Type':'application/json'};
+    if(cfg.token)h['Authorization']='Bearer '+cfg.token;
+    return h;
+  }
+  function setStatus(st,label){
+    cfg.status=st;saveCfg();
+    if(statusEl){statusEl.dataset.status=st;statusEl.textContent=label;}
+  }
+  function snapshotState(){
+    return {
+      version:s.version,weight:s.weight,kernels:s.kernels,shells:s.shells,eaten:s.eaten,
+      crackedSession:s.crackedSession,totalCracked:s.totalCracked,coins:s.coins,
+      coinProgress:s.coinProgress,boards:s.boards,nails:s.nails,bench:s.bench,
+      cushion:s.cushion,speed:s.speed,machine:s.machine,pigeon:s.pigeon,theme:s.theme,
+      dailyRepairs:s.dailyRepairs,dailyWeightGain:s.dailyWeightGain,
+      questCycleKey:s.questCycleKey,questsDone:s.questsDone,diary:s.diary
+    };
+  }
+  async function registerGuest(nickname=''){
+    const root=baseUrl();
+    if(!root){setStatus('error','Сервер: вкажи URL');return false}
+    cfg.nickname=(nickname||cfg.nickname||'').trim().slice(0,24);
+    setStatus('syncing','Сервер: реєстрація…');
+    try{
+      const res=await fetch(root+'/api/auth/guest',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({nickname:cfg.nickname})
+      });
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      const data=await res.json();
+      cfg.playerId=data.playerId||'';cfg.token=data.token||'';cfg.rev=Number(data.rev)||0;
+      saveCfg();setStatus('synced','Сервер: підключено');return true;
+    }catch(_){setStatus('error','Сервер: помилка входу');return false}
+  }
+  async function pull(){
+    const root=baseUrl();
+    if(!root||!cfg.playerId){setStatus('error','Сервер: немає URL або ID');return false}
+    setStatus('syncing','Сервер: завантаження…');
+    try{
+      const res=await fetch(root+'/api/load?playerId='+encodeURIComponent(cfg.playerId),{headers:headers()});
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      const data=await res.json();
+      const remoteRev=Number(data.rev)||0;
+      if(data.state&&(remoteRev>cfg.rev||(!cfg.dirty&&remoteRev===cfg.rev))){
+        s={...fresh(),...data.state,version:4.8};
+        cfg.rev=remoteRev;cfg.dirty=false;cfg.lastSyncAt=Date.now();
+        saveCfg();_localSave();render();renderDiary();
+      }
+      setStatus('synced','Сервер: синхронізовано (rev '+cfg.rev+')');
+      return true;
+    }catch(_){setStatus('error','Сервер: офлайн / помилка');return false}
+  }
+  async function push(useBeacon=false){
+    const root=baseUrl();
+    if(!root||!cfg.playerId||!cfg.dirty)return false;
+    const payload=JSON.stringify({playerId:cfg.playerId,nickname:cfg.nickname||'',rev:cfg.rev,clientTime:Date.now(),state:snapshotState()});
+    if(useBeacon&&navigator.sendBeacon){
+      try{navigator.sendBeacon(root+'/api/save',new Blob([payload],{type:'application/json'}));return true}catch(_){}
+    }
+    if(inFlight)return false;
+    inFlight=true;setStatus('syncing','Сервер: збереження…');
+    try{
+      const res=await fetch(root+'/api/save',{method:'POST',headers:headers(),body:payload});
+      if(res.status===409){inFlight=false;await pull();return false}
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      const data=await res.json();
+      cfg.rev=Number(data.rev)||(cfg.rev+1);cfg.dirty=false;cfg.lastSyncAt=Date.now();
+      saveCfg();setStatus('synced','Сервер: збережено (rev '+cfg.rev+')');return true;
+    }catch(_){setStatus('error','Сервер: чекає мережі');return false}
+    finally{inFlight=false}
+  }
+  function markDirty(){
+    cfg.dirty=true;saveCfg();
+    if(!baseUrl()||!cfg.playerId)return;
+    clearTimeout(pushTimer);
+    pushTimer=setTimeout(()=>push(false),2500);
+  }
+  async function fetchLeaderboard(limit=10){
+    const root=baseUrl();
+    if(!root)return [];
+    const res=await fetch(root+'/api/leaderboard?limit='+encodeURIComponent(limit));
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    return Array.isArray(data.items)?data.items:[];
+  }
+  function configure(partial){cfg={...cfg,...partial};saveCfg()}
+  function bindStatusElement(el){statusEl=el;setStatus(cfg.status,baseUrl()?'Сервер: готово ('+(cfg.playerId||'гість')+')':'Сервер: офлайн')}
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&cfg.dirty)push(true)});
+  window.addEventListener('pagehide',()=>{if(cfg.dirty)push(true)});
+  return {getCfg:()=>({...cfg}),configure,bindStatusElement,registerGuest,pull,push,markDirty,fetchLeaderboard};
+})();
+function msg(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+
+const physLayer=$('physLayer'),sceneBox=$('sceneBox');
+const particles=[];
+let lastPhysTime=performance.now(),leafSpawnAcc=0;
+function spawnShellBurst(count,xMin,xMax,yStart,vxSpread){
+  if(!physLayer||!sceneBox)return;
+  const w=sceneBox.clientWidth||360,h=sceneBox.clientHeight||270;
+  for(let i=0;i<count;i++){
+    if(particles.length>42)break;
+    const el=document.createElement('div');
+    el.className='phys-piece shell';
+    physLayer.append(el);
+    particles.push({
+      el,kind:'shell',
+      x:w*(xMin+Math.random()*(xMax-xMin)),
+      y:h*yStart+Math.random()*10,
+      vx:(Math.random()-.5)*vxSpread,
+      vy:28+Math.random()*45,
+      rot:(Math.random()-.5)*120,
+      vRot:(Math.random()-.5)*360,
+      swayAmp:6+Math.random()*10,
+      swayFreq:4+Math.random()*4,
+      phase:Math.random()*Math.PI*2,
+      floorY:h-(12+Math.random()*18),
+      settled:false,life:0,maxLife:4.2+Math.random()*1.5
+    });
+  }
+}
+function spawnLeaf(){
+  if(!physLayer||!sceneBox)return;
+  const w=sceneBox.clientWidth||360,h=sceneBox.clientHeight||270;
+  const isWinter=s.theme==='winter';
+  const kind=isWinter?'snow':'leaf';
+  if(particles.filter(p=>p.kind===kind).length>(isWinter?14:7))return;
+  const el=document.createElement('div');
+  el.className='phys-piece '+kind;
+  physLayer.append(el);
+  particles.push({
+    el,kind,
+    x:w*(0.05+Math.random()*0.9),
+    y:-8,
+    vx:isWinter?(-4-Math.random()*8):(-10-Math.random()*14),
+    vy:isWinter?(14+Math.random()*14):(18+Math.random()*16),
+    rot:Math.random()*90,
+    vRot:isWinter?0:(Math.random()-.5)*110,
+    swayAmp:isWinter?(10+Math.random()*12):(14+Math.random()*14),
+    swayFreq:2.1+Math.random()*1.5,
+    phase:Math.random()*Math.PI*2,
+    floorY:h-16,
+    settled:false,life:0,maxLife:8+Math.random()*3
+  });
+}
+function stepPhysics(now){
+  const dt=Math.min(0.05,(now-lastPhysTime)/1000);
+  lastPhysTime=now;
+  leafSpawnAcc+=dt;
+  if(leafSpawnAcc>(s.theme==='winter'?0.65:1.45)){leafSpawnAcc=0;spawnLeaf()}
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];
+    p.life+=dt;
+    if(p.life>=p.maxLife){p.el.remove();particles.splice(i,1);continue}
+    if(p.kind==='shell'&&!p.settled){
+      p.vy+=210*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vRot*dt;
+      if(p.y>=p.floorY){
+        p.y=p.floorY;
+        if(Math.abs(p.vy)>32){p.vy=-p.vy*0.28;p.vx*=0.65;p.vRot*=0.5}
+        else{p.settled=true;p.vx=0;p.vy=0;p.vRot=0}
+      }
+    }else if((p.kind==='leaf'||p.kind==='snow')&&!p.settled){
+      p.x+=(p.vx+Math.cos(p.life*p.swayFreq+p.phase)*p.swayAmp)*dt;
+      p.y+=p.vy*dt;p.rot+=p.vRot*dt;
+      if(p.y>=p.floorY){p.y=p.floorY;p.settled=true}
+    }
+    const swayX=p.kind==='shell'&&!p.settled?Math.sin(p.life*p.swayFreq+p.phase)*p.swayAmp*0.35:0;
+    const alpha=p.life>p.maxLife-1.1?Math.max(0,(p.maxLife-p.life)/1.1):1;
+    p.el.style.opacity=alpha.toFixed(2);
+    p.el.style.transform=`translate3d(${(p.x+swayX).toFixed(1)}px,${p.y.toFixed(1)}px,0) rotate(${p.rot.toFixed(1)}deg)`;
+  }
+  requestAnimationFrame(stepPhysics);
+}
+requestAnimationFrame(stepPhysics);
+
+let audioCtx=null,melodyTimer=null,stepIdx=0;
+const melodyNotes=[
+  {f:392.00,d:0.26},{f:440.00,d:0.26},{f:523.25,d:0.32},{f:440.00,d:0.26},
+  {f:392.00,d:0.28},{f:329.63,d:0.28},{f:392.00,d:0.42},{f:0,d:0.18},
+  {f:440.00,d:0.26},{f:523.25,d:0.26},{f:587.33,d:0.32},{f:523.25,d:0.26},
+  {f:440.00,d:0.30},{f:392.00,d:0.30},{f:329.63,d:0.44},{f:0,d:0.20}
+];
+function ensureAudio(){
+  if(!s.soundOn)return null;
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return null;
+  if(!audioCtx)audioCtx=new Ctx();
+  if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+  return audioCtx;
+}
+function playTone(freq,dur,type='triangle',gainVal=0.032,slideTo=null){
+  const ctx=ensureAudio();
+  if(!ctx||!freq)return;
+  const now=ctx.currentTime;
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,now);
+  if(slideTo)osc.frequency.exponentialRampToValueAtTime(slideTo,now+dur);
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.linearRampToValueAtTime(gainVal,now+0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now+dur);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(now);osc.stop(now+dur+0.02);
+}
+function playCrackSound(){playTone(240,0.08,'square',0.028,110);setTimeout(()=>playTone(660,0.07,'triangle',0.035,880),75)}
+function playEatSound(){playTone(420,0.09,'sine',0.04,540);setTimeout(()=>playTone(580,0.1,'sine',0.035,640),85)}
+function playThrowSound(){playTone(300,0.16,'triangle',0.035,140)}
+function playCoinSound(){playTone(784,0.1,'triangle',0.04);setTimeout(()=>playTone(1046.5,0.18,'triangle',0.045),95)}
+function playCancelSound(){playTone(260,0.09,'sine',0.025,180)}
+function playPigeonSound(){playTone(540,0.05,'sine',0.022,420);setTimeout(()=>playTone(620,0.06,'triangle',0.024,480),65)}
+function scheduleMelodyStep(){
+  clearTimeout(melodyTimer);
+  if(!s.soundOn)return;
+  const note=melodyNotes[stepIdx%melodyNotes.length];
+  stepIdx++;
+  if(note.f>0)playTone(note.f,note.d*0.88,'sine',0.018);
+  melodyTimer=setTimeout(scheduleMelodyStep,note.d*1000);
+}
+function syncSoundUI(){
+  const btn=$('soundToggle');
+  if(!btn)return;
+  btn.textContent=s.soundOn?'🎵 Звук: увімк.':'🔇 Звук: вимк.';
+  btn.classList.toggle('muted',!s.soundOn);
+  btn.setAttribute('aria-pressed',String(s.soundOn));
+}
+function syncThemeUI(){
+  const isWinter=s.theme==='winter';
+  if(sceneBox)sceneBox.classList.toggle('winter',isWinter);
+  const bA=$('btnAutumn'),bW=$('btnWinter');
+  if(bA){bA.classList.toggle('active',!isWinter);bA.setAttribute('aria-pressed',String(!isWinter))}
+  if(bW){bW.classList.toggle('active',isWinter);bW.setAttribute('aria-pressed',String(isWinter))}
+}
+function setTheme(next){
+  if(s.theme===next)return;
+  s.theme=next;
+  for(let i=particles.length-1;i>=0;i--){
+    if(particles[i].kind==='leaf'||particles[i].kind==='snow'){
+      particles[i].el.remove();particles.splice(i,1);
+    }
+  }
+  syncThemeUI();
+  save();
+  if(s.soundOn){unlockSound();playTone(next==='winter'?659.25:440,0.12,'sine',0.03)}
+  msg(next==='winter'?'Увімкнено зимовий парк ❄️':'Увімкнено осінній парк 🍂');
+}
+function unlockSound(){
+  if(!s.soundOn)return;
+  ensureAudio();
+  if(!melodyTimer)scheduleMelodyStep();
+}
+
+const lifeQuips=[
+'Життя коротке. Особливо коли шукаєш, куди поділося лушпиння.',
+'План на день: зробити щось корисне. План уже втомився.',
+'Кажуть, усе геніальне просте. А де кнопка «ще трошки»?',
+'Сонце світить, насіння лускається — день уже вдався.',
+'Головне — не поспішати. Насіння саме себе не розколе.',
+'От би всі життєві проблеми розколювалися так само легко.',
+'Я не відкладаю справи. Я даю їм час дозріти.',
+'Ще одне зернятко — і можна урочисто нічого не робити.',
+'У кожного свій шлях. Мій сьогодні веде до відерця.',
+'Маленькі кроки теж ведуть до великих досягнень. І до повного відра.',
+'Треба частіше радіти дрібницям. Наприклад, коли ядро не падає на землю.',
+'Порядок починається з малого. Наприклад, із лушпиння не на підлозі.'
+];
+function quip(){return Math.random()<0.38?"Ще п'ять зернинок і точно досить…":lifeQuips[Math.floor(Math.random()*lifeQuips.length)]}
+let bubbleTimer=null,moodTimer=null,phaseTimer=null,squintTimer=null,eatTimer=null;
+function mood(name){let c=$('character');if(!c)return;c.classList.remove('mood-happy','mood-surprised','mood-think','mood-worried');c.classList.add('mood-'+name);clearTimeout(moodTimer);moodTimer=setTimeout(()=>{c.classList.remove('mood-'+name)},2600)}
+function clearCharMotion(){let c=$('character'),seed=$('charSeed');if(!c)return;clearTimeout(phaseTimer);clearTimeout(squintTimer);c.classList.remove('reaching','cracking','eating','squint-pose');if(seed)seed.classList.remove('kernel')}
+function playReachThenCrack(continuous){let c=$('character'),seed=$('charSeed');if(!c||!seed)return;clearCharMotion();seed.classList.remove('kernel');void c.offsetWidth;c.classList.add('reaching');squintTimer=setTimeout(()=>{if(c.classList.contains('reaching')||c.classList.contains('cracking'))c.classList.add('squint-pose')},720);phaseTimer=setTimeout(()=>{c.classList.remove('reaching');if(continuous&&timer){c.classList.add('cracking')}},950)}
+function playEatMotion(){let c=$('character'),seed=$('charSeed');if(!c||!seed)return;clearCharMotion();clearTimeout(eatTimer);seed.classList.add('kernel');void c.offsetWidth;c.classList.add('eating');eatTimer=setTimeout(()=>{c.classList.remove('eating');seed.classList.remove('kernel')},680)}
+function renderDiary(){let box=$('diaryList');if(!box)return;box.innerHTML='';if(!s.diary.length){let e=document.createElement('div');e.className='diary-empty';e.textContent='Поки що тут тихо. Персонаж ще збирається з думками.';box.append(e);return}s.diary.slice().reverse().forEach(t=>{let e=document.createElement('div');e.className='diary-entry';e.textContent='💬 '+t;box.append(e)})}
+function meme(forceMood){if(Math.random()>(forceMood==='important'?.72:.43))return;let line=quip(),bubble=$('memeBubble');bubble.textContent=line;bubble.classList.add('show');clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>bubble.classList.remove('show'),3900);mood(forceMood==='important'?'surprised':(['happy','think','worried'][Math.floor(Math.random()*3)]));s.diary=s.diary||[];if(!s.diary.includes(line)||s.diary[s.diary.length-1]!==line)s.diary.push(line);s.diary=s.diary.slice(-12);renderDiary();save()}
+
+function getKyivQuestCycleKey(nowDate=new Date()){
+  const parts=new Intl.DateTimeFormat('en-CA',{
+    timeZone:'Europe/Kyiv',
+    year:'numeric',month:'2-digit',day:'2-digit',
+    hour:'2-digit',hour12:false
+  }).formatToParts(nowDate);
+  const map={};
+  for(const p of parts){if(p.type!=='literal')map[p.type]=p.value}
+  const yr=Number(map.year),mo=Number(map.month),dy=Number(map.day),hr=Number(map.hour);
+  // 04:00 за Києвом вважаємо початком нового дня завдань
+  const baseUtc=Date.UTC(yr,mo-1,dy)-(hr<4?86400000:0);
+  const d=new Date(baseUtc);
+  const y=d.getUTCFullYear();
+  const m=String(d.getUTCMonth()+1).padStart(2,'0');
+  const day=String(d.getUTCDate()).padStart(2,'0');
+  return y+'-'+m+'-'+day;
+}
+function checkDailyQuestsReset(notifyUser=false){
+  const curKey=getKyivQuestCycleKey();
+  if(!s.questCycleKey){
+    s.questCycleKey=curKey;
+    return false;
+  }
+  if(s.questCycleKey!==curKey){
+    s.questCycleKey=curKey;
+    s.crackedSession=0;
+    s.eaten=0;
+    s.dailyRepairs=0;
+    s.dailyWeightGain=0;
+    s.questsDone=[];
+    save();
+    if(notifyUser)msg('Оновлено щоденні завдання (04:00 за Києвом)!');
+    return true;
+  }
+  return false;
+}
+
+const questDefs=[
+  {id:'crack100',title:'Розколоти 100 насінин',reward:10,cur:()=>s.crackedSession||0,goal:100},
+  {id:'eat50',title:"З'їсти 50 насінин",reward:10,cur:()=>s.eaten||0,goal:50},
+  {id:'repairBench',title:'Відремонтувати лавку',reward:3,cur:()=>s.dailyRepairs||0,goal:1},
+  {id:'gain1kg',title:'Набрати 1 кг ваги',reward:10,cur:()=>Math.min(100,Math.round((s.dailyWeightGain||0)*100)),goal:100,fmt:c=>(c/100).toFixed(2)+'/1.00 кг'}
+];
+function renderQuests(){checkDailyQuestsReset(false);let box=$('quests');if(!box)return;box.innerHTML='';questDefs.forEach(q=>{let claimed=s.questsDone.includes(q.id);let cur=Math.min(q.goal,q.cur());let ready=!claimed&&cur>=q.goal;let label=q.fmt?q.fmt(cur):(cur+'/'+q.goal);let row=document.createElement('div');row.className='quest-item';let info=document.createElement('div');info.innerHTML='<b>'+q.title+' ('+label+')</b><small>Нагорода: +'+q.reward+' монет</small>';let btn=document.createElement('button');btn.className='gold';btn.textContent=claimed?'Отримано':'Забрати';btn.disabled=!ready;btn.onclick=()=>{if(!ready)return;s.questsDone.push(q.id);s.coins+=q.reward;playCoinSound();render();msg('Нагорода отримана: +'+q.reward+' монет!');meme('happy')};row.append(info,btn);box.append(row)})}
+
+function render(){$('weight').textContent=s.weight.toFixed(2)+' кг';$('coins').textContent=Math.floor(s.coins);$('crackedTotal').textContent=s.totalCracked||0;const eatRule=getEatCoinRule();
+if((s.coinProgress||0)>=eatRule.req)s.coinProgress=eatRule.req-1;
+$('coinProgress').textContent=(s.coinProgress||0)+'/'+eatRule.req;
+if($('coinRewardHint'))$('coinRewardHint').textContent='(+'+eatRule.reward+' '+(eatRule.reward===1?'монета':(eatRule.reward>=2&&eatRule.reward<=4?'монети':'монет'))+')';$('kernels').textContent=s.kernels+'/50';$('shells').textContent=s.shells+'/100';$('boards').textContent=s.boards;$('nails').textContent=s.nails;$('benchText').textContent='Міцність: '+Math.round(s.bench)+'%';$('benchBar').style.width=s.bench+'%';$('benchVisual').classList.toggle('worn',s.bench<50);$('shellLitter').style.opacity=s.shells>=20?Math.min(1,(s.shells-15)/85).toFixed(2):'0';const pg=$('pigeonVisual');if(pg)pg.classList.toggle('visible',!!s.pigeon);const mc=$('machineVisual');if(mc)mc.classList.toggle('visible',s.machine>0);syncMachineIndicator();$('eat').disabled=s.kernels<1;$('throw').disabled=s.shells!==100;$('repair').disabled=s.bench>=100||s.coins<8||s.boards<3||s.nails<2;$('hold').disabled=s.kernels>=50||s.shells>=100||s.bench<=0;$('hint').textContent=s.bench<=0?'Лавка зламана — відремонтуй її.':s.kernels>=50?'Відро ядер повне. Натисни «З’їсти».':s.shells>=100?'Відро лушпиння повне. Натисни «Викинути».':'Утримуй «Чистити» '+(s.speed/1000).toFixed(1)+' с; відпустиш раніше — спроба скасується.';const wBonus=getWeightWearBonus(),rNow=getEatCoinRule();
+const wTxt=wBonus>0?' · Вага: +'+(wBonus*100).toFixed(0)+'% знос лавки':'';
+$('bucketHint').textContent=(s.shells===100?'Відро повне! «Викинути» прибере лушпиння й змінить вагу на −0,10 кг.':'«З’їсти»: +0,01 кг ('+rNow.req+' яд. → +'+rNow.reward+' мон.) · «Викинути»: 100/100 (−0,10 кг).')+wTxt;syncSoundUI();syncThemeUI();renderQuests();renderUpgrades();save()}
+
+const data={
+  shop:[
+    {n:'Дошки (6 шт.)',d:'Покупка: додає +6 дощок для ремонту лавки.',c:4,f:()=>s.boards+=6,toast:'Куплено 6 дощок!'},
+    {n:'Цвяхи (4 шт.)',d:'Покупка: додає +4 цвяхи для ремонту лавки.',c:3,f:()=>s.nails+=4,toast:'Куплено 4 цвяхи!'},
+    {n:'Продати «Сусіду Петру»',d:'Продаж: 4 очищені насінини за +1 монету.',sellKernels:4,rewardCoins:1,toast:'Сусід Петро купив 4 зернятка за +1 монету!'},
+    {n:'Продати «Халва»',d:'Продаж: 15 очищених насінин за +5 монет.',sellKernels:15,rewardCoins:5,toast:'Партію «Халва» продано за +5 монет!'}
+  ],
+  up:[
+    {n:'Швидші пальці',d:'Зменшує час лущення на 0,1 с (мінімум 0,5 с).',c:13,maxed:()=>s.speed<=500,maxLabel:'Макс. (0,5 с)',maxToast:'Вже досягнуто мінімуму — 0,5 с!',f:()=>s.speed=Math.max(500,s.speed-100)},
+    {n:'Міцніша лавка',d:'Відновлює 20% міцності.',c:18,f:()=>s.bench=Math.min(100,s.bench+20)},
+    {n:'М’яка подушка',d:'Зменшує знос лавки під час роботи.',c:20,once:true,owned:()=>s.cushion>0,f:()=>s.cushion=1},
+    {n:'Голуб 🕊️',d:'З’являється біля лавки та раз на 5 с з’їдає 1 лушпиння з відра, якщо воно є.',c:200,once:true,owned:()=>s.pigeon>0,f:()=>{s.pigeon=1},toast:'Голуб прилетів до лавки!'},
+    {n:'Машина для лущення',d:'Окрема машина: раз на 15 с додає 1 ядро та 1 лушпиння, не переповнюючи відра.',c:150,once:true,owned:()=>s.machine>0,f:()=>{s.machine=1;machineCycleStart=performance.now()}},
+    {
+      n:()=>s.machine>=6?'Модернізація машини (5/5)':'Модернізація машини ('+Math.max(0,s.machine-1)+'/5)',
+      d:()=>{
+        const lv=Math.max(0,s.machine-1);
+        if(lv===0)return 'Рівень 1/5: пришвидшує цикл з 15 с до 14 с (1 насінина).';
+        if(lv===1)return 'Рівень 2/5: додає +1 насінину за цикл (2 шт. кожні 14 с).';
+        if(lv===2)return 'Рівень 3/5: пришвидшує цикл з 14 с до 13 с (2 насінини).';
+        if(lv===3)return 'Рівень 4/5: додає +1 насінину за цикл (3 шт. кожні 13 с).';
+        if(lv===4)return 'Рівень 5/5: пришвидшує цикл з 13 с до 12 с (3 насінини).';
+        return 'Досягнуто максимуму: 3 насінини кожні 12 с.';
+      },
+      c:()=>{
+        const costs=[110,250,400,600,900];
+        const lv=Math.max(0,s.machine-1);
+        return costs[Math.min(lv,costs.length-1)];
+      },
+      need:()=>s.machine>0,
+      maxed:()=>s.machine>=6,
+      maxLabel:'Макс. (5/5)',
+      maxToast:'Машину вже покращено до максимального 5-го рівня!',
+      f:()=>{if(s.machine>0&&s.machine<6)s.machine++}
+    }
+  ],
+  other:[]
+};
+
+
+function renderServerPanel(root){
+  const cfg=serverSync.getCfg();
+  const wrap=document.createElement('div');
+  wrap.className='server-panel';
+  wrap.innerHTML=`
+    <div class="server-status" id="serverStatusBadge">Сервер: офлайн</div>
+    <div class="server-grid">
+      <label>URL сервера
+        <input id="srvUrl" type="url" placeholder="https://your-server.example" value="">
+      </label>
+      <label>Нікнейм
+        <input id="srvNick" type="text" maxlength="24" placeholder="Гравець" value="">
+      </label>
+    </div>
+    <div class="server-grid">
+      <label>Player ID (опційно)
+        <input id="srvId" type="text" placeholder="p_..." value="">
+      </label>
+      <label>Token (опційно)
+        <input id="srvToken" type="password" placeholder="••••••••" value="">
+      </label>
+    </div>
+    <div class="server-actions">
+      <button type="button" class="gold" id="srvSaveBtn">Зберегти</button>
+      <button type="button" class="secondary" id="srvGuestBtn">Гість</button>
+      <button type="button" class="secondary" id="srvSyncBtn">Синк</button>
+    </div>
+    <div class="row" style="margin:2px 0 0;flex-wrap:wrap">
+      <b style="font-size:13px;color:#5c3e24">🏆 Лідерборд</b>
+      <div style="display:flex;gap:5px;align-items:center">
+        <select id="srvLbSort" style="padding:5px 8px;border:1.5px solid #c7a66b;border-radius:9px;background:#fffdf7;color:#30251b;font-size:11.5px;font-weight:700">
+          <option value="cracked">Очищені</option>
+          <option value="weight">Вага</option>
+        </select>
+        <button type="button" class="secondary" id="srvLbBtn" style="padding:6px 10px;font-size:11.5px">Оновити топ</button>
+      </div>
+    </div>
+    <div class="lb-list" id="srvLbList"><div class="muted">Вкажи URL сервера та натисни «Оновити топ».</div></div>
+  `;
+  root.append(wrap);
+
+  const urlIn=$('srvUrl'),nickIn=$('srvNick'),idIn=$('srvId'),tokIn=$('srvToken');
+  urlIn.value=cfg.url||'';
+  nickIn.value=cfg.nickname||'';
+  idIn.value=cfg.playerId||'';
+  tokIn.value=cfg.token||'';
+  serverSync.bindStatusElement($('serverStatusBadge'));
+
+  $('srvSaveBtn').onclick=()=>{
+    serverSync.configure({
+      url:urlIn.value.trim(),
+      nickname:nickIn.value.trim().slice(0,24),
+      playerId:idIn.value.trim(),
+      token:tokIn.value.trim()
+    });
+    serverSync.bindStatusElement($('serverStatusBadge'));
+    msg('Налаштування сервера збережено.');
+  };
+
+  $('srvGuestBtn').onclick=async()=>{
+    serverSync.configure({
+      url:urlIn.value.trim(),
+      nickname:nickIn.value.trim().slice(0,24)
+    });
+    const ok=await serverSync.registerGuest(nickIn.value.trim());
+    if(ok){
+      const updated=serverSync.getCfg();
+      idIn.value=updated.playerId||'';
+      tokIn.value=updated.token||'';
+      serverSync.markDirty();
+      await serverSync.push(false);
+      msg('Акаунт гостя створено та синхронізовано!');
+    }else{
+      msg('Не вдалося підключитися до сервера.');
+    }
+  };
+
+  $('srvSyncBtn').onclick=async()=>{
+    serverSync.configure({
+      url:urlIn.value.trim(),
+      nickname:nickIn.value.trim().slice(0,24),
+      playerId:idIn.value.trim(),
+      token:tokIn.value.trim()
+    });
+    const pulled=await serverSync.pull();
+    if(pulled){
+      serverSync.markDirty();
+      await serverSync.push(false);
+      msg('Синхронізацію завершено.');
+    }else{
+      msg('Помилка синхронізації (перевір URL/ID).');
+    }
+  };
+
+  const sortSel=$('srvLbSort');
+  const loadLb=async()=>{
+    const lb=$('srvLbList');
+    lb.innerHTML='<div class="muted">Завантаження…</div>';
+    try{
+      serverSync.configure({url:urlIn.value.trim()});
+      const sortBy=sortSel?sortSel.value:'cracked';
+      const root=(serverSync.getCfg().url||'').trim().replace(/\/+$/,'');
+      const res=await fetch(root+'/api/leaderboard?limit=10&sort='+encodeURIComponent(sortBy));
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      const data=await res.json();
+      const items=Array.isArray(data.items)?data.items:[];
+      if(!items.length){
+        lb.innerHTML='<div class="muted">Поки що порожньо.</div>';
+        return;
+      }
+      lb.innerHTML='';
+      items.forEach((it,idx)=>{
+        const row=document.createElement('div');
+        row.className='lb-row';
+        const left=document.createElement('span');
+        left.innerHTML='<b>#'+(idx+1)+'</b> '+(String(it.nickname||it.playerId||'Гравець').replace(/[<>&]/g,''));
+        const right=document.createElement('span');
+        right.textContent=(Number(it.totalCracked)||0)+' шт. · '+(Number(it.weight)||50).toFixed(2)+' кг';
+        row.append(left,right);
+        lb.append(row);
+      });
+    }catch(_){
+      lb.innerHTML='<div class="muted">Не вдалося завантажити лідерборд.</div>';
+    }
+  };
+  $('srvLbBtn').onclick=loadLb;
+  if(sortSel)sortSel.onchange=loadLb;
+}
+
+function renderUpgrades(){
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('gold',b.dataset.tab===tab));
+  let root=$('upgrades');root.innerHTML='';
+  const list=data[tab]||[];
+  if(tab==='other'){
+    renderServerPanel(root);
+    return;
+  }
+  if(!list.length){
+    let empty=document.createElement('p');
+    empty.className='muted';
+    empty.style.margin='10px 0 2px';
+    empty.textContent='Цей розділ поки порожній — нові функції з’являться у наступних оновленнях.';
+    root.append(empty);
+    return;
+  }
+  list.forEach(u=>{let row=document.createElement('div');row.className='upgrade';let info=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');b.textContent=typeof u.n==='function'?u.n():u.n;p.textContent=typeof u.d==='function'?u.d():u.d;info.append(b,p);let btn=document.createElement('button');if(u.sellKernels){btn.textContent='+'+u.rewardCoins+' монет ('+u.sellKernels+' яд.)';btn.disabled=s.kernels<u.sellKernels;btn.onclick=()=>{if(btn.disabled)return;unlockSound();s.kernels-=u.sellKernels;s.coins+=u.rewardCoins;playCoinSound();render();msg(u.toast||'Продано!');meme('happy')}}else{let owned=!!(u.once&&u.owned&&u.owned());let maxed=!!(u.maxed&&u.maxed());let locked=owned||maxed;let cost=typeof u.c==='function'?u.c():u.c;btn.className='gold';btn.textContent=owned?'Куплено':maxed?(u.maxLabel||'Макс.'):cost+' монет';btn.disabled=locked||s.coins<cost||(u.need&&!u.need());btn.onclick=()=>{if(btn.disabled)return;if(u.maxed&&u.maxed()){msg(u.maxToast||'Досягнуто максимуму!');return}unlockSound();s.coins-=cost;u.f();playCoinSound();render();msg(u.toast||'Покращення придбано!');meme('important')}}row.append(info,btn);root.append(row)});
+}
+
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{unlockSound();tab=b.dataset.tab;renderUpgrades()});
+function stop(){if(timer){clearTimeout(timer);timer=null}if(raf)cancelAnimationFrame(raf);raf=null;$('progress').style.width='0';$('hold').classList.remove('active');clearCharMotion()}
+function loop(){if(!timer)return;let p=Math.min(100,(performance.now()-started)/s.speed*100);$('progress').style.width=p+'%';if(p<100)raf=requestAnimationFrame(loop)}
+function getWeightWearBonus(){
+  if(s.weight>=85)return 0.10;
+  if(s.weight>=65)return 0.05;
+  return 0;
+}
+function getEatCoinRule(){
+  if(s.weight>=85)return {req:3,reward:3,bonusPct:10};
+  if(s.weight>=65)return {req:4,reward:2,bonusPct:5};
+  return {req:5,reward:1,bonusPct:0};
+}
+function wearAmount(mult){return (s.cushion?.09:.18)*(1+getWeightWearBonus())*mult}
+function begin(e){e.preventDefault();if($('hold').disabled||timer)return;unlockSound();started=performance.now();$('hold').classList.add('active');playReachThenCrack(true);timer=setTimeout(()=>{timer=null;if(raf)cancelAnimationFrame(raf);raf=null;if(s.kernels<50&&s.shells<100&&s.bench>0){s.kernels++;s.shells++;s.crackedSession=(s.crackedSession||0)+1;s.totalCracked=(s.totalCracked||0)+1;s.bench=Math.max(0,s.bench-wearAmount(1));spawnShellBurst(3,0.42,0.58,0.56,75);playCrackSound();render();msg('Готово! +1 ядро та +1 лушпиння.');meme('think')}stop()},s.speed);raf=requestAnimationFrame(loop)}
+$('hold').addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(e=>$('hold').addEventListener(e,()=>{if(timer){stop();playCancelSound();msg('Спробу скасовано — потримай довше.')}}));
+$('eat').onclick=()=>{if(!s.kernels)return;unlockSound();const rule=getEatCoinRule();s.kernels--;s.eaten++;s.weight=Math.round((s.weight+.01)*100)/100;s.dailyWeightGain=Math.round(((s.dailyWeightGain||0)+.01)*100)/100;s.coinProgress=(s.coinProgress||0)+1;let earned=0;if(s.coinProgress>=rule.req){s.coinProgress-=rule.req;s.coins+=rule.reward;earned=rule.reward}playEatMotion();if(earned)playCoinSound();else playEatSound();render();const mWord=earned===1?'монету':(earned>=2&&earned<=4?'монети':'монет');msg(earned?('Смачного! Отримано +'+earned+' '+mWord+' за '+rule.req+' ядер!'):('Смачного! До нагороди: '+s.coinProgress+'/'+rule.req+'.'));meme('happy')};
+$('throw').onclick=()=>{if(s.shells!==100){msg('Потрібне повне відро 100/100.');return}unlockSound();s.shells=0;s.weight=Math.max(50,Math.round((s.weight-.10)*100)/100);spawnShellBurst(10,0.68,0.88,0.62,130);playThrowSound();render();msg('Відро спорожніло. У дворі знову порядок!');meme('happy')};
+$('repair').onclick=()=>{if(s.bench>=100||s.coins<8||s.boards<3||s.nails<2){msg('Не вистачає ресурсів для ремонту.');return}unlockSound();s.coins-=8;s.boards-=3;s.nails-=2;s.bench=100;s.dailyRepairs=(s.dailyRepairs||0)+1;playCoinSound();render();msg('Лавку відремонтовано!');meme('important')};
+
+$('soundToggle').onclick=()=>{s.soundOn=!s.soundOn;syncSoundUI();save();if(s.soundOn){unlockSound();playTone(523.25,0.12,'triangle',0.04)}else{clearTimeout(melodyTimer);melodyTimer=null;if(audioCtx&&audioCtx.state==='running')audioCtx.suspend().catch(()=>{})}msg(s.soundOn?'Мелодію та звуки увімкнено.':'Звук вимкнено.')};
+$('btnAutumn').onclick=()=>setTheme('autumn');
+$('btnWinter').onclick=()=>setTheme('winter');
+$('diaryToggle').onclick=()=>{let box=$('diaryList'),open=box.hidden;box.hidden=!open;$('diaryToggle').textContent=open?'Сховати щоденник':'Показати щоденник';if(open)renderDiary()};
+$('helpBtn').onclick=()=>{unlockSound();$('helpModal').classList.add('open')};
+$('closeHelpTop').onclick=()=>{$('helpModal').classList.remove('open')};
+$('closeHelpBottom').onclick=()=>{$('helpModal').classList.remove('open')};
+$('helpModal').onclick=(e)=>{if(e.target===$('helpModal'))$('helpModal').classList.remove('open')};
+$('reset').onclick=()=>{$('resetModal').classList.add('open')};
+$('cancelReset').onclick=()=>{$('resetModal').classList.remove('open')};
+$('resetModal').onclick=(e)=>{if(e.target===$('resetModal'))$('resetModal').classList.remove('open')};
+$('confirmReset').onclick=()=>{$('resetModal').classList.remove('open');const keepSound=s.soundOn,keepTheme=s.theme;s=fresh();s.soundOn=keepSound;s.theme=keepTheme;render();renderDiary();msg('Нову гру розпочато.')};
+const MACHINE_SPECS=[
+  null,
+  {level:0,sec:15,seeds:1},
+  {level:1,sec:14,seeds:1},
+  {level:2,sec:14,seeds:2},
+  {level:3,sec:13,seeds:2},
+  {level:4,sec:13,seeds:3},
+  {level:5,sec:12,seeds:3}
+];
+function getMachineSpec(){
+  if(!s.machine)return null;
+  const idx=Math.max(1,Math.min(6,Math.floor(s.machine)));
+  return MACHINE_SPECS[idx];
+}
+let machineCycleStart=performance.now(),machinePulseTimer=null;
+function canMachineWork(){return !!(s.machine&&s.kernels<50&&s.shells<100&&s.bench>0)}
+function getKyivNext0400Countdown(nowDate=new Date()){
+  const parts=new Intl.DateTimeFormat('en-CA',{
+    timeZone:'Europe/Kyiv',
+    year:'numeric',month:'2-digit',day:'2-digit',
+    hour:'2-digit',minute:'2-digit',second:'2-digit',
+    hour12:false
+  }).formatToParts(nowDate);
+  const map={};
+  for(const p of parts){if(p.type!=='literal')map[p.type]=p.value}
+  const yr=Number(map.year),mo=Number(map.month),dy=Number(map.day);
+  const hr=Number(map.hour),mn=Number(map.minute),sc=Number(map.second);
+  // Формуємо поточну дату/час так, ніби вона у UTC, щоб коректно обчислити різницю до наступної 04:00:00
+  const pseudoNowUtc=Date.UTC(yr,mo-1,dy,hr,mn,sc);
+  let targetDayOffset=0;
+  if(hr>4||(hr===4&&(mn>0||sc>0)))targetDayOffset=1;
+  const targetUtc=Date.UTC(yr,mo-1,dy+targetDayOffset,4,0,0);
+  const diffSec=Math.max(0,Math.floor((targetUtc-pseudoNowUtc)/1000));
+  const h=String(Math.floor(diffSec/3600)).padStart(2,'0');
+  const m=String(Math.floor((diffSec%3600)/60)).padStart(2,'0');
+  const sSec=String(diffSec%60).padStart(2,'0');
+  return h+':'+m+':'+sSec;
+}
+function syncMachineIndicator(now=performance.now()){
+  const titleEl=$('machineTitle'),badgeEl=$('machineBadge'),barEl=$('machineBar'),subEl=$('machineSub'),cdEl=$('dailyCountdown');
+  if(cdEl)cdEl.textContent=getKyivNext0400Countdown();
+  if(!titleEl||!badgeEl||!barEl||!subEl)return;
+  const spec=getMachineSpec();
+  if(!spec){
+    titleEl.textContent='⚙️ Машинка для лущення';
+    badgeEl.textContent='Не придбано';
+    barEl.style.width='0%';
+    subEl.textContent='Придбай у вкладці «Інструменти» за 150 монет для автолущення кожні 15 с.';
+    return;
+  }
+  const seedWord=spec.seeds===1?'1 насінина':(spec.seeds+' насінини');
+  titleEl.textContent='⚙️ Машинка (рівень '+spec.level+'/5: '+seedWord+' / '+spec.sec+' с)';
+  if(!canMachineWork()){
+    badgeEl.textContent='Пауза';
+    barEl.style.width='0%';
+    subEl.textContent=s.bench<=0?'Зупинено: зламана лавка.':(s.kernels>=50?'Зупинено: повне відро ядер.':'Зупинено: повне відро лушпиння.');
+    return;
+  }
+  const cycleMs=spec.sec*1000;
+  const elapsed=Math.max(0,now-machineCycleStart);
+  const pct=Math.min(100,(elapsed/cycleMs)*100);
+  const remSec=Math.max(0.1,((cycleMs-Math.min(elapsed,cycleMs))/1000)).toFixed(1);
+  badgeEl.textContent='Активна · '+remSec+' с';
+  barEl.style.width=pct.toFixed(1)+'%';
+  subEl.textContent='Автолущення кожні '+spec.sec+' с (+'+spec.seeds+' ядро/ядер і лушпиння).';
+}
+setInterval(()=>{
+  const now=performance.now();
+  const spec=getMachineSpec();
+  if(spec&&canMachineWork()){
+    const cycleMs=spec.sec*1000;
+    if((now-machineCycleStart)>=cycleMs){
+      machineCycleStart=now;
+      let n=Math.min(spec.seeds,50-s.kernels,100-s.shells);
+      s.kernels+=n;s.shells+=n;
+      s.crackedSession=(s.crackedSession||0)+n;
+      s.totalCracked=(s.totalCracked||0)+n;
+      s.bench=Math.max(0,s.bench-wearAmount(n));
+      spawnShellBurst(Math.min(6,n*2),0.22,0.42,0.58,85);
+      const mc=$('machineVisual');
+      if(mc){mc.classList.add('working');clearTimeout(machinePulseTimer);machinePulseTimer=setTimeout(()=>mc.classList.remove('working'),650)}
+      render();
+    }
+  }
+  syncMachineIndicator(now);
+},150);
+let pigeonPeckTimer=null;setInterval(()=>{if(s.pigeon&&s.shells>0){s.shells=Math.max(0,s.shells-1);const pg=$('pigeonVisual');if(pg){pg.classList.remove('pecking');void pg.offsetWidth;pg.classList.add('pecking');clearTimeout(pigeonPeckTimer);pigeonPeckTimer=setTimeout(()=>pg.classList.remove('pecking'),560)}playPigeonSound();render()}},5000);checkDailyQuestsReset(false);setInterval(()=>{if(checkDailyQuestsReset(true))render()},30000);render();renderDiary();})();
 </script></body></html>
